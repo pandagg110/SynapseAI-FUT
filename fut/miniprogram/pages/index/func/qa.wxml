@@ -1,0 +1,13 @@
+<!--pages/index/func/qa.wxml-->
+<view class="user-protocal-container">
+  <nav-bar title="常见问题"></nav-bar>
+  <view class="body-wrap">
+    <view wx:for="{{qaList}}" wx:key="index" class="rule-item">
+      <view wx:if="{{item.title}}" class="rule-title">{{item.title}}</view>
+      <view wx:for="{{item.questions}}" wx:key="qIndex" wx:for-item="question" class="qa-item">
+        <view class="rule-title q-title">{{question.q}}</view>
+        <view wx:for="{{question.a}}" wx:key="aIndex" wx:for-item="answer" class="rule-content">{{answer}}</view>
+      </view>
+    </view>
+  </view>
+</view>

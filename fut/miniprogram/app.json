@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/my/index",
+    "pages/login/login",
+    "pages/fut/fut",
+    "pages/index/boothList",
+    "pages/index/schedule",
+    "pages/index/boothDetail",
+    "pages/fut/futRule",
+    "pages/index/taskList",
+    "pages/index/task/question",
+    "pages/admin/staff",
+    "pages/index/ticket/ticket",
+    "pages/index/ticket/myTicket",
+    "pages/protocal/userProtocal",
+    "pages/protocal/privacyProtocal",
+    "pages/protocal/ticketProtocal",
+    "pages/index/ticket/ticketDetail",
+    "pages/fut/giftList",
+    "pages/index/func/meetGuide",
+    "pages/index/func/qa"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F6F6F6",
+    "navigationBarTitleText": "Fut",
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999",
+    "selectedColor": "#fff",
+    "backgroundColor": "#111114",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/fut/fut",
+        "text": "FUT币",
+        "iconPath": "images/icons/business.png",
+        "selectedIconPath": "images/icons/business-active.png"
+      },
+      {
+        "pagePath": "pages/my/index",
+        "text": "个人",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

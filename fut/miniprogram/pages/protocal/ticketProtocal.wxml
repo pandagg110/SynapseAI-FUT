@@ -1,0 +1,19 @@
+<!--pages/protocal/ticketProtocal.wxml-->
+<view class="user-protocal-container">
+  <nav-bar title="购票协议"></nav-bar>
+  <view class="body-wrap">
+    <view class="title">AI FUTURE 北京亦庄AI未来大会</view>
+    <view wx:for="{{ticketList}}" wx:key="index" class="rule-item">
+      <view wx:if="{{item.title}}" class="rule-title">{{item.title}}</view>
+      <rich-text wx:if="{{item.content}}" class="rule-content" nodes="{{item.content}}"></rich-text>
+      
+      <!-- 处理直接的 list -->
+      <view wx:if="{{item.list}}" class="rule-list">
+        <view wx:for="{{item.list}}" wx:key="listIndex" wx:for-item="listItem" class="rule-list-item">
+          <view class="list-dot"></view>
+          <view class="list-content">{{listItem}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

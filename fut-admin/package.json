@@ -1,0 +1,49 @@
+{
+  "name": "wxcloudrun-koa",
+  "version": "1.0.0",
+  "description": "微信云托管 koa 框架模板",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "sync-db": "node scripts/sync-db.js",
+    "test": "jest",
+    "test:cache": "jest tests/redisCache.unit.test.js tests/httpCache.middleware.test.js",
+    "verify:cache": "node scripts/verify-ticket-cache.js",
+    "bench:booth:list": "node scripts/bench-ticket-list.js",
+    "check:redis": "node scripts/check-redis-env.js"
+  },
+  "author": "",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "dependencies": {
+    "@koa/cors": "^3.3.0",
+    "@koa/multer": "^3.1.0",
+    "@koa/router": "^10.1.1",
+    "axios": "^1.6.2",
+    "body-parser": "^1.19.1",
+    "co-wechat-oauth": "^2.0.1",
+    "cos-nodejs-sdk-v5": "^2.15.4",
+    "dayjs": "^1.11.19",
+    "dotenv": "^17.2.3",
+    "jsonwebtoken": "^9.0.3",
+    "koa": "^2.13.4",
+    "koa-bodyparser": "^4.3.0",
+    "koa-jwt": "^4.0.4",
+    "koa-logger": "^3.2.1",
+    "koa-multer": "^1.0.2",
+    "koa-static": "^5.0.0",
+    "multer": "^1.4.4",
+    "mysql2": "^2.3.3",
+    "qrcode": "^1.5.4",
+    "redis": "^4.6.13",
+    "sequelize": "^6.13.0",
+    "tencentcloud-sdk-nodejs-faceid": "^4.1.191",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0",
+    "jest": "^30.2.0"
+  }
+}

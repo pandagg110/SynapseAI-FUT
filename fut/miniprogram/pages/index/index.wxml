@@ -1,0 +1,122 @@
+<!--index.wxml-->
+<view class="page-wrap">
+  <!-- CDK兑换弹窗 -->
+  <view wx:if="{{showCdkModal}}" class="modal-overlay" catchtap="closeCdkModal">
+    <view class="cdk-modal-bg" catchtap="stopCdkPropagation">
+      <view class="modal-content">
+        <view class="close-wrap" bindtap="closeCdkModal">
+          <image class="close-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%85%B3%E9%97%AD.png?sign=1ad3653119866d2366a1f857ee427ff8&t=1772199269"></image>
+        </view>
+        <view class="modal-corner"></view>
+        <view class="cdk-modal-inner">
+          <view class="cdk-modal-header">
+            <view class="cdk-modal-title">CDK兑换</view>
+            <view class="cdk-modal-desc">请输入CDK码进行兑换</view>
+          </view>
+
+          <!-- 未兑换状态 -->
+          <view wx:if="{{!cdkResult}}" class="cdk-input-wrap">
+            <input
+              class="cdk-input"
+              type="text"
+              value="{{cdkCode}}"
+              placeholder="请输入CDK码"
+              placeholder-class="cdk-input-placeholder"
+              bindinput="onCdkInput"
+              disabled="{{cdkLoading}}"
+            />
+            <button
+              class="cdk-exchange-btn"
+              bindtap="submitCdk"
+              loading="{{cdkLoading}}"
+              disabled="{{cdkLoading}}"
+            >
+              {{cdkLoading ? '兑换中...' : '立即兑换'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="index-header">
+    <view class="scan-wrap" bindtap="goSignIn">
+      <image class="scan-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/icon%402x.webp?sign=e526bf9ab0c92fbca7a944303f159ea2&t=1771427453"></image>
+      <view class="scan-text">扫一扫</view>
+    </view>
+    <view class="login-title-wrap">
+      <image class="login-title" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%A1%B6%E9%83%A8title.svg?sign=00c01749ca78c30c2c3e171c1dcc0576&t=1773495558" />
+    </view>
+    <!-- 票信息 -->
+    <view class="ticket-wrap">
+      <!-- <image wx:if="{{tickets.length === 0}}" class="ticket-shell-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%A6%96%E9%A1%B5%E6%97%A0%E7%A5%A8%E8%83%8C%E6%99%AF%E5%9B%BE.png?sign=48fc93ac7209bb72c6f537cc827c435a&t=1773941339" mode="scaleToFill"></image>
+      <image wx:else class="ticket-shell-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%A6%96%E9%A1%B5%E6%9C%89%E7%A5%A8%E8%83%8C%E6%99%AF%E5%9B%BE.png?sign=8a010930ab98b1fcb99f3ba4e18875fb&t=1773942128" mode="scaleToFill"></image> -->
+      <image class="ticket-shell-bg" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgdmlld0JveD0iMCAwIDM2MSAxNzMiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+Cjxmb3JlaWduT2JqZWN0IHg9Ii00MCIgeT0iLTQwIiB3aWR0aD0iNDQxIiBoZWlnaHQ9IjI1MyI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImJhY2tkcm9wLWZpbHRlcjpibHVyKDIwcHgpO2NsaXAtcGF0aDp1cmwoI2JnYmx1cl8wXzBfNF9jbGlwX3BhdGgpO2hlaWdodDoxMDAlO3dpZHRoOjEwMCUiPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48ZyBpZD0iU3VidHJhY3QiIGZpbHRlcj0idXJsKCNmaWx0ZXIwX2lpaV8wXzQpIiBkYXRhLWZpZ21hLWJnLWJsdXItcmFkaXVzPSI0MCI+CjxtYXNrIGlkPSJwYXRoLTEtaW5zaWRlLTFfMF80IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0zNDUgMEMzNTMuODM3IDUuNTcyODJlLTA2IDM2MSA3LjE2MzQ1IDM2MSAxNlYxMDdDMzU0LjM3MyAxMDcgMzQ5IDExMi4zNzMgMzQ5IDExOUMzNDkgMTI1LjUyNCAzNTQuMjA2IDEzMC44MzIgMzYwLjY5IDEzMC45OTZMMzYxIDEzMVYxNzNIMFYxMzFDNi42Mjc0MiAxMzEgMTIgMTI1LjYyNyAxMiAxMTlDMTIgMTEyLjQ3NiA2Ljc5MzkyIDEwNy4xNjggMC4zMDk1NyAxMDcuMDA0TDAgMTA3VjE2QzAgNy4xNjM0NCA3LjE2MzQ0IDAgMTYgMEgzNDVaIi8+CjwvbWFzaz4KPHBhdGggZD0iTTM0NSAwQzM1My44MzcgNS41NzI4MmUtMDYgMzYxIDcuMTYzNDUgMzYxIDE2VjEwN0MzNTQuMzczIDEwNyAzNDkgMTEyLjM3MyAzNDkgMTE5QzM0OSAxMjUuNTI0IDM1NC4yMDYgMTMwLjgzMiAzNjAuNjkgMTMwLjk5NkwzNjEgMTMxVjE3M0gwVjEzMUM2LjYyNzQyIDEzMSAxMiAxMjUuNjI3IDEyIDExOUMxMiAxMTIuNDc2IDYuNzkzOTIgMTA3LjE2OCAwLjMwOTU3IDEwNy4wMDRMMCAxMDdWMTZDMCA3LjE2MzQ0IDcuMTYzNDQgMCAxNiAwSDM0NVoiIGZpbGw9InZhcigtLWZpbGwtMCwgd2hpdGUpIiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8cGF0aCBkPSJNMzQ1IDBWLTFWLTFWMFpNMzYxIDEwN1YxMDhIMzYyVjEwN0gzNjFaTTM0OSAxMTlIMzQ4VjExOUgzNDlaTTM2MC42OSAxMzAuOTk2TDM2MC42NjUgMTMxLjk5NkwzNjAuNjc4IDEzMS45OTZMMzYwLjY5IDEzMC45OTZaTTM2MSAxMzFIMzYyVjEzMC4wMTNMMzYxLjAxMyAxMzBMMzYxIDEzMVpNMzYxIDE3M1YxNzRIMzYyVjE3M0gzNjFaTTAgMTczSC0xVjE3NEgwVjE3M1pNMCAxMzFMLTQuMTgzOTRlLTA4IDEzMEgtMVYxMzFIMFpNMTIgMTE5SDEzSDEyWk0wLjMwOTU3IDEwNy4wMDRMMC4zMzQ4ODcgMTA2LjAwNEwwLjMyMjE4OCAxMDYuMDA0TDAuMzA5NTcgMTA3LjAwNFpNMCAxMDdILTFWMTA3Ljk4N0wtMC4wMTI2MTczIDEwOEwwIDEwN1pNMzQ1IDBWMUMzNTMuMjg0IDEuMDAwMDEgMzYwIDcuNzE1NzMgMzYwIDE2SDM2MUgzNjJDMzYyIDYuNjExMTYgMzU0LjM4OSAtMC45OTk5OTQgMzQ1IC0xVjBaTTM2MSAxNkgzNjBWMTA3SDM2MUgzNjJWMTZIMzYxWk0zNjEgMTA3VjEwNkMzNTMuODIgMTA2IDM0OCAxMTEuODIgMzQ4IDExOUgzNDlIMzUwQzM1MCAxMTIuOTI1IDM1NC45MjUgMTA4IDM2MSAxMDhWMTA3Wk0zNDkgMTE5SDM0OEMzNDggMTI2LjA2OCAzNTMuNjQgMTMxLjgxOCAzNjAuNjY1IDEzMS45OTZMMzYwLjY5IDEzMC45OTZMMzYwLjcxNiAxMjkuOTk2QzM1NC43NzIgMTI5Ljg0NiAzNTAgMTI0Ljk4IDM1MCAxMTlIMzQ5Wk0zNjAuNjkgMTMwLjk5NkwzNjAuNjc4IDEzMS45OTZMMzYwLjk4NyAxMzJMMzYxIDEzMUwzNjEuMDEzIDEzMEwzNjAuNzAzIDEyOS45OTZMMzYwLjY5IDEzMC45OTZaTTM2MSAxMzFIMzYwVjE3M0gzNjFIMzYyVjEzMUgzNjFaTTM2MSAxNzNWMTcySDBWMTczVjE3NEgzNjFWMTczWk0wIDE3M0gxVjEzMUgwSC0xVjE3M0gwWk0wIDEzMUw0LjE4Mzk0ZS0wOCAxMzJDNy4xNzk3IDEzMiAxMyAxMjYuMTggMTMgMTE5SDEySDExQzExIDEyNS4wNzUgNi4wNzUxMyAxMzAgLTQuMTgzOTRlLTA4IDEzMEwwIDEzMVpNMTIgMTE5SDEzQzEzIDExMS45MzIgNy4zNjAxIDEwNi4xODIgMC4zMzQ4ODUgMTA2LjAwNEwwLjMwOTU3IDEwNy4wMDRMMC4yODQyNTYgMTA4LjAwNEM2LjIyNzczIDEwOC4xNTQgMTEgMTEzLjAyIDExIDExOUgxMlpNMC4zMDk1NyAxMDcuMDA0TDAuMzIyMTg4IDEwNi4wMDRMMC4wMTI2MTczIDEwNkwwIDEwN0wtMC4wMTI2MTczIDEwOEwwLjI5Njk1MyAxMDguMDA0TDAuMzA5NTcgMTA3LjAwNFpNMCAxMDdIMVYxNkgwSC0xVjEwN0gwWk0wIDE2SDFDMSA3LjcxNTczIDcuNzE1NzMgMSAxNiAxVjBWLTFDNi42MTExNiAtMSAtMSA2LjYxMTE2IC0xIDE2SDBaTTE2IDBWMUgzNDVWMFYtMUgxNlYwWiIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzBfNCkiIG1hc2s9InVybCgjcGF0aC0xLWluc2lkZS0xXzBfNCkiLz4KPC9nPgo8ZGVmcz4KPGZpbHRlciBpZD0iZmlsdGVyMF9paWlfMF80IiB4PSItMjAiIHk9Ii0yMCIgd2lkdGg9IjQwMSIgaGVpZ2h0PSIyMTMiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiLz4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiIHJlc3VsdD0iaGFyZEFscGhhIi8+CjxmZU9mZnNldCBkeT0iLTIwIi8+CjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE0LjUiLz4KPGZlQ29tcG9zaXRlIGluMj0iaGFyZEFscGhhIiBvcGVyYXRvcj0iYXJpdGhtZXRpYyIgazI9Ii0xIiBrMz0iMSIvPgo8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC4zIDAiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbjI9InNoYXBlIiByZXN1bHQ9ImVmZmVjdDFfaW5uZXJTaGFkb3dfMF80Ii8+CjxmZUNvbG9yTWF0cml4IGluPSJTb3VyY2VBbHBoYSIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDEyNyAwIiByZXN1bHQ9ImhhcmRBbHBoYSIvPgo8ZmVPZmZzZXQgZHk9IjEyIi8+CjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE1LjM1Ii8+CjxmZUNvbXBvc2l0ZSBpbjI9ImhhcmRBbHBoYSIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIGsyPSItMSIgazM9IjEiLz4KPGZlQ29sb3JNYXRyaXggdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMSAwIDAgMCAwIDEgMCAwIDAgMCAxIDAgMCAwIDAuMSAwIi8+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW4yPSJlZmZlY3QxX2lubmVyU2hhZG93XzBfNCIgcmVzdWx0PSJlZmZlY3QyX2lubmVyU2hhZG93XzBfNCIvPgo8ZmVDb2xvck1hdHJpeCBpbj0iU291cmNlQWxwaGEiIHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAxMjcgMCIgcmVzdWx0PSJoYXJkQWxwaGEiLz4KPGZlT2Zmc2V0IGR4PSIyIiBkeT0iNCIvPgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI0LjYiLz4KPGZlQ29tcG9zaXRlIGluMj0iaGFyZEFscGhhIiBvcGVyYXRvcj0iYXJpdGhtZXRpYyIgazI9Ii0xIiBrMz0iMSIvPgo8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAxIDAgMCAwIDAgMSAwIDAgMCAwIDEgMCAwIDAgMC4yNCAwIi8+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW4yPSJlZmZlY3QyX2lubmVyU2hhZG93XzBfNCIgcmVzdWx0PSJlZmZlY3QzX2lubmVyU2hhZG93XzBfNCIvPgo8L2ZpbHRlcj4KPGNsaXBQYXRoIGlkPSJiZ2JsdXJfMF8wXzRfY2xpcF9wYXRoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MCA0MCkiPjxwYXRoIGQ9Ik0zNDUgMEMzNTMuODM3IDUuNTcyODJlLTA2IDM2MSA3LjE2MzQ1IDM2MSAxNlYxMDdDMzU0LjM3MyAxMDcgMzQ5IDExMi4zNzMgMzQ5IDExOUMzNDkgMTI1LjUyNCAzNTQuMjA2IDEzMC44MzIgMzYwLjY5IDEzMC45OTZMMzYxIDEzMVYxNzNIMFYxMzFDNi42Mjc0MiAxMzEgMTIgMTI1LjYyNyAxMiAxMTlDMTIgMTEyLjQ3NiA2Ljc5MzkyIDEwNy4xNjggMC4zMDk1NyAxMDcuMDA0TDAgMTA3VjE2QzAgNy4xNjM0NCA3LjE2MzQ0IDAgMTYgMEgzNDVaIi8+CjwvY2xpcFBhdGg+PGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzBfNCIgeDE9IjE4MC41IiB5MT0iMCIgeDI9IjE4MC41IiB5Mj0iMTczIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAuNSIvPgo8c3RvcCBvZmZzZXQ9IjAuMTU3NTUxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwLjIiLz4KPHN0b3Agb2Zmc2V0PSIwLjU1Mzk2IiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwLjIiLz4KPHN0b3Agb2Zmc2V0PSIwLjY0NzQyMyIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMC41Ii8+CjxzdG9wIG9mZnNldD0iMC45MTQ5MTkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K"></image>
+      <view class="ticket-inner">
+        <view class="ticket-info-wrap">
+          <view class="ticket-id-status-wrap">
+            <view class="ticket-id-status"></view>
+          </view>
+          <!-- 无票 -->
+          <view wx:if="{{tickets.length === 0}}" class="ticket-info">
+            <view class="ticket-id">TICKET_ID：8X-2026</view>
+            <view class="ticket-status-text">未解锁入场凭证</view>
+            <view class="ticket-use-time">使用时间</view>
+            <view class="ticket-buy-tips">购票后生成</view>
+          </view>
+          <!-- 有票 -->
+          <view wx:else class="ticket-info">
+            <view class="seat-number">{{tickets.ticket_info.seat_number}}</view>
+            <view class="ticket-id">TICKET_ID：{{tickets.ticket_code}}</view>
+            <view class="ticket-status-text">{{tickets.Ticket.name}}</view>
+            <view class="ticket-use-time">使用时间</view>
+            <view class="ticket-buy-tips">{{tickets.Ticket.dateRange}} 08:00-18:00</view>
+          </view>
+        </view>
+        <!-- 有票 -->
+        <view wx:if="{{tickets.length !== 0}}" class="ticket-detail" bindtap="goMyTicket">
+          <image class="ticket-detail-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%A5%A8%E8%83%8C%E6%99%AF%E6%9D%A1%E5%BD%A2%E7%A0%81.jpg?sign=261a0702d8ff7e115d3b789f34cbed78&t=1772873160"></image>
+          <view class="ticket-content">
+            <image class="ticket-detail-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%A5%A8%E6%9F%A5%E7%9C%8Bicon.svg?sign=4f1f8c7ffb3356fd9dedd30d3984e43b&t=1772873207"></image>
+            <view class="ticket-detail-text">点击查看电子票</view>
+          </view>
+        </view>
+        <!-- 分割线 -->
+        <view class="split"></view>
+        <view class="buy-btn-wrap">
+          <view class="cdk-btn" bindtap="cdkExchange">CDK兑换</view>
+          <view class="ticket-buy-btn" bindtap="buyTicket">立即购票</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <!-- <view class="btn" bindtap="testSms">测试短信</view> -->
+  <view class="main-wrap">
+    <!-- 金刚位 -->
+    <view class="func-wrap">
+      <view 
+        wx:for="{{funcList}}" 
+        wx:key="index" 
+        class="func-item" 
+        bindtap="navigateToPage" 
+        data-url="{{item.url}}"
+      >
+        <view class="func-icon-wrap">
+          <image class="func-icon" src="{{item.icon}}"></image>
+        </view>
+        <view class="func-name">{{item.name}}</view>
+      </view>
+    </view>
+    <!-- 热门展台 -->
+    <view class="hot-booth-wrap">
+      <view class="hot-booth-title-wrap">
+        <view class="hot-booth-title">热门展台</view>
+        <image class="booth-more-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%9B%B4%E5%A4%9A.svg?sign=f9f8b0175ce306522e9e2c9de3a0ccfa&t=1771471296" bindtap="onBoothMore" ></image>
+      </view>
+      <!-- 展台列表 -->
+      <view class="booth-list-wrap">
+        <booth-item wx:for="{{boothList}}" wx:key="index" booth="{{item}}" bindboothClick="onBoothClick"></booth-item>
+      </view>
+    </view>
+  </view>
+</view>

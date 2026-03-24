@@ -1,0 +1,549 @@
+/* pages/my/index.scss */
+.my-container {
+  padding: 32rpx;
+  min-height: 100vh;
+  color: #F2F2F4;
+  position: relative;
+  .my-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 588rpx;
+    width: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+  /* 切换用户身份 */
+  .toggle-role-wrap {
+    position: absolute;
+    top: 108rpx;
+    left: 32rpx;
+    display: flex;
+    align-items: center;
+    .toggle-role-icon {
+      width: 48rpx;
+      height: 48rpx;
+    }
+    .toggle-role-text {
+      margin-left: 16rpx;
+      font-size: 32rpx;
+      font-weight: 500;
+    }
+  }
+  /* 用户信息区域 */
+  .user-info-wrap {
+    display: flex;
+    align-items: center;
+    margin-top: 120rpx;
+    padding-top: 63rpx;
+    margin-bottom: 48rpx;
+    z-index: 1;
+    position: relative;
+    
+    .avatar-wrap {
+      width: 120rpx;
+      height: 120rpx;
+      border-radius: 50%;
+      background-color: #16161A;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      border: 2rpx solid #FFFFFF;
+      position: relative;
+      margin-top: 156rpx;
+
+      .avatar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+      }
+
+      .avatar-edit-wrap {
+        width: 36rpx;
+        height: 36rpx;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background-color: #fff;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .avatar-edit-icon {
+          width: 18rpx;
+          height: 18rpx;
+        }
+      }
+    }
+    
+    .user-info {
+      margin-top: 156rpx;
+      margin-left: 32rpx;
+      flex: 1;
+      height: 104rpx;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      
+      .nickname {
+        font-size: 36rpx;
+        font-weight: 500;
+        color: #F2F2F4;
+      }
+
+      .user-tag-wrap {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        .user-tag {
+          flex-shrink: 0;
+          font-family: PingFangSC;
+          font-size: 12px;
+          font-weight: normal;
+          line-height: normal;
+          text-align: center;
+          letter-spacing: normal;
+          color: #FFFFFF;
+          border-radius: 64rpx;
+          background: #FF2D2D;
+          padding: 6rpx 20rpx;
+          line-height: 1.5;
+          margin-right: 16rpx;
+
+          &:last-of-type {
+            margin-right: 0;
+          }
+        }
+      }
+    }
+
+    .right-func-wrap {
+      position: absolute;
+      top: 63rpx;
+      right: 0;
+      display: flex;
+      align-items: center;
+      .customer-wrap {
+        display: flex;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 200rpx;
+        padding: 12rpx 16rpx;
+        background-color: transparent;
+        width: 200rpx;
+        height: 64rpx;
+        margin-right: 32rpx;
+        .customer-icon {
+          width: 36.66rpx;
+          height: 36.66rpx;
+        }
+        .customer {
+          color: #fff;
+          margin-left: 16rpx;
+          font-size: 28rpx;
+          font-weight: 400;
+        }
+      }
+      .btn-logout {
+        width: 48rpx;
+        height: 48rpx;
+      }
+    }
+  }
+  
+  /* FUT币余额卡片 */
+  .fut-card-wrap {
+    margin-top: 48rpx;
+    display: flex;
+    padding: 32rpx;
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 40rpx 40rpx 0 0;
+    border: solid rgba(255, 139, 139, 0.19);
+    border-width: 2rpx 2rpx 0 2rpx;
+    background: radial-gradient(89.45% 102.4% at 50% -2.4%, rgba(255, 45, 45, 0.50) 0%, rgba(255, 45, 45, 0.00) 79.01%), #111114;
+    position: relative;
+    z-index: 1;
+
+    .fut-card-border {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 310rpx;
+      height: 2rpx;
+      background-image: linear-gradient(90deg, rgba(255, 106, 45, 0.00) 0%, #FF2D2D 50%, rgba(255, 106, 45, 0.00) 100%);
+      z-index: 1;
+    }
+    .fut-text {
+      font-size: 24rpx;
+      color: #B9B9C0;
+    }
+    
+    .fut-num {
+      margin-top: 16rpx;
+      font-family: "Roboto Condensed";
+      font-size: 64rpx;
+      font-weight: 500;
+      color: #F2F2F4;
+    }
+  }
+
+  /* 我的订单 */
+  .order-wrap-container {
+    margin: 0 -32rpx;
+    padding: 32rpx 32rpx 0;
+    background-color: #0B0B0D;
+    z-index: 1;
+  }
+  .order-wrap {
+    padding: 32rpx;
+    background-color: #111114;
+    border-radius: 32rpx;
+    position: relative;
+    z-index: 1;
+    .order-title-wrap {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20rpx;
+      .order-title-icon {
+        width: 48rpx;
+        height: 48rpx;
+      }
+      .order-title {
+        margin-left: 24rpx;
+        font-size: 32rpx;
+        color: #F2F2F4;
+      }
+    }
+    .no-data-wrap {
+      margin-top: 48rpx;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      .no-data-icon {
+        width: 348rpx;
+        height: 348rpx;
+      }
+      .no-data-text {
+        color: #B9B9C0;
+      }
+      .btn {
+        margin-top: 48rpx;
+      }
+    }
+    .order-list {
+      height: calc(100vh - 880rpx);
+      overflow-y: auto;
+      // padding-right: 16rpx;
+      /* 自定义滚动条样式 */
+      &::-webkit-scrollbar {
+        width: 8rpx;
+      }
+      &::-webkit-scrollbar-track {
+        background: #1C1C21;
+        border-radius: 4rpx;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 4rpx;
+      }
+      &::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+      
+      .order-item {
+        margin-top: 32rpx;
+        padding: 32rpx;
+        background-color: #1C1C21;
+        border-radius: 32rpx;
+        .order-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          .order-no {
+            color: #7B7B85;
+            flex-shrink: 0;
+          }
+          .order-status {
+            color: #F2F2F4;
+            flex-shrink: 0;
+          }
+        }
+        .order-title {
+          margin-top: 64rpx;
+          font-size: 32rpx;
+          color: #F2F2F4;
+          font-weight: 500;
+        }
+        .order-time {
+          margin-top: 48rpx;
+          font-size: 24rpx;
+          color: #7B7B85;
+        }
+        .order-info {
+          margin-top: 64rpx;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          .order-value-wrap {
+            display: flex;
+            align-items: center;
+            .order-value-text {
+              color: #F2F2F4;
+              font-size: 32rpx;
+            }
+            .order-value {
+              margin-left: 8rpx;
+              font-family: "Roboto Condensed";
+              font-weight: 500;
+              font-size: 32rpx;
+              color: #FF2D2D;
+            }
+          }
+          .btn-wrap {
+            display: flex;
+            align-items: center;
+            .btn-cancel,
+            .btn-refund {
+              height: 52rpx;
+              border-radius: 76rpx;
+              border: 2rpx solid #B9B9C0;
+              padding: 0 24rpx;
+              line-height: 52rpx;
+              font-size: 26rpx;
+              color: #B9B9C0;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              box-sizing: border-box;
+              margin-right: 16rpx;
+            }
+            .btn-continue,
+            .btn-tiket {
+              height: 52rpx;
+              border-radius: 76rpx;
+              background-color: #FF2D2D;
+              padding: 0 24rpx;
+              line-height: 52rpx;
+              font-size: 26rpx;
+              color: #F2F2F4;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* 购票人信息弹窗 */
+  .agreement-modal {
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 99999;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 32rpx;
+    box-sizing: border-box;
+    .agreement-modal-content {
+      border: 2px solid #26262C;
+      background-color: #16161A;
+      width: 100%;
+      border-radius: 32rpx;
+      position: relative;
+      overflow: hidden;
+      .modal-corner {
+        width: 185rpx;
+        height: 185rpx;
+        background: radial-gradient( 50% 50% at 50% 50%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+        filter: blur(80rpx);
+        position: absolute;
+        top: -65rpx;
+        left: -18rpx;
+      }
+      .close-wrap {
+        position: absolute;
+        top: 24rpx;
+        right: 24rpx;
+        width: 48rpx;
+        height: 48rpx;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .close-icon {
+          width: 100%;
+          height: 100%;
+        }
+      }
+      .agreement-modal-title {
+        font-weight: 600;
+        font-size: 40rpx;
+        color: #F2F2F4;
+        text-align: center;
+        margin-top: 64rpx;
+      }
+      .order-wrap {
+        margin: 64rpx 32rpx;
+        background-color: #1C1C21;
+        border-radius: 32rpx;
+        padding: 32rpx;
+        .order-no-wrap {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding-bottom: 32rpx;
+          border-bottom: 2rpx solid #222228;
+          .order-no {
+            color: #7B7B85;
+            flex-shrink: 0;
+          }
+          .order-status {
+            color: #F2F2F4;
+            flex-shrink: 0;
+          }
+        }
+        .ticket-name {
+          margin-top: 32rpx;
+          font-size: 32rpx;
+          color: #F2F2F4;
+          font-weight: 500;
+        }
+        .ticket-time {
+          margin-top: 48rpx;
+          font-size: 24rpx;
+          color: #7B7B85;
+        }
+      }
+      .refund-info {
+        background-color: #202028;
+        padding: 32rpx;
+        .refund-path {
+          .refund-path-name {
+            color: #F2F2F4;
+            font-size: 32rpx;
+            font-weight: 500;
+          }
+          .refund-price {
+            font-family: "Roboto Condensed";
+            color: #FF2D2D;
+            font-size: 36rpx;
+            font-weight: 500;
+          }
+        }
+        .refund-note {
+          margin-top: 16rpx;
+          font-size: 24rpx;
+          color: #B9B9C0;
+        }
+        .btn-refund {
+          margin-top: 32rpx;
+        }
+      }
+      .agreement-wrap {
+        display: flex;
+        align-items: center;
+        padding-top: 24rpx;
+        .agreement-text {
+          font-size: 22rpx;
+          color: #7B7B85;
+          .agreement-modal-link {
+            color: #FF2D2D;
+            font-size: 22rpx;
+          }
+        }
+      }
+    }
+  }
+}
+
+.cdk-modal-inner {
+  .avatar-input, .nickname-input {    
+    width: 100%;
+    height: 120rpx;
+    background: transparent;
+    border-radius: 16rpx;
+    padding: 0 24rpx;
+    font-size: 28rpx;
+    color: #fff;
+    box-sizing: border-box;
+    border: 2rpx solid #26262C;
+    position: relative;
+    margin-bottom: 24rpx;
+
+    .avatar-wrap {
+      position: absolute;
+      left: 0;
+      margin: 8rpx;
+      height: 100rpx;
+      width: 100rpx;
+      border-radius: 50%;
+      background-color: #16161A;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      position: relative;
+
+      .avatar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+      }
+    }
+
+    .avatar-input-placeholder {
+      position: absolute;
+      right: 24rpx;
+      top: 40rpx;
+      font-size: 28rpx;
+      color: #5C5C66;
+      letter-spacing: 2rpx;
+    }
+
+    .nickname-input-placeholder {
+      color: #5C5C66;
+      text-align: right;
+    }
+  }
+
+  .btns-wrap {
+    margin-top: 64rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    button {
+      margin-right: 16rpx;
+
+      &:last-of-type {
+        margin-left: 16rpx;
+        margin-right: 0;
+      }
+
+      &.cancel-btn {
+        background-color: transparent;
+        color: #fff;
+        border: 2rpx solid #fff;
+        box-sizing: border-box;
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "booth-item": "/components/boothItem/boothItem"
+  }
+}

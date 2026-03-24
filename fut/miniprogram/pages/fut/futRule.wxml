@@ -1,0 +1,51 @@
+<!--pages/fut/futRule.wxml-->
+<view class="fut-rule-container">
+  <nav-bar title="使用规则"></nav-bar>
+  <view class="body-wrap">
+    <view class="title">AI FUT 大会 FUT 币使用规则</view>
+    <view wx:for="{{ruleList}}" wx:key="index" class="rule-item">
+      <view class="rule-title">{{item.title}}</view>
+      <rich-text wx:if="{{item.content}}" class="rule-content" nodes="{{item.content}}"></rich-text>
+      
+      <!-- 处理 children -->
+      <view wx:if="{{item.children}}" class="rule-children">
+        <block wx:for="{{item.children}}" wx:key="childIndex" wx:for-item="child">
+          <view class="rule-children-title">{{child.title}}</view>
+
+          <!-- 处理 children 中的 content -->
+          <view wx:if="{{child.content}}" class="rule-content-text">{{child.content}}</view>
+
+          <!-- 处理 children 中的 list -->
+          <view wx:if="{{child.list}}" class="rule-list">
+            <view wx:for="{{child.list}}" wx:key="listIndex" wx:for-item="listItem" class="rule-list-item">
+              <view class="list-dot"></view>
+              <view class="list-content">{{listItem}}</view>
+            </view>
+          </view>
+
+          <!-- 处理 children 中的 children (嵌套) -->
+          <view wx:if="{{child.children}}" class="rule-children nested">
+            <block wx:for="{{child.children}}" wx:key="nestedIndex" wx:for-item="nested">
+              <view class="rule-children-title nested-title">{{nested.title}}</view>
+              <view wx:if="{{nested.content}}" class="rule-content-text">{{nested.content}}</view>
+              <view wx:if="{{nested.list}}" class="rule-list">
+                <view wx:for="{{nested.list}}" wx:key="nestedListIndex" wx:for-item="listItem" class="rule-list-item">
+                  <view class="list-dot"></view>
+                  <view class="list-content">{{listItem}}</view>
+                </view>
+              </view>
+            </block>
+          </view>
+        </block>
+      </view>
+      
+      <!-- 处理直接的 list -->
+      <view wx:if="{{item.list}}" class="rule-list">
+        <view wx:for="{{item.list}}" wx:key="listIndex" wx:for-item="listItem" class="rule-list-item">
+          <view class="list-dot"></view>
+          <view class="list-content">{{listItem}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

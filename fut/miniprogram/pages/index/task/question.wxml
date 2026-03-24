@@ -1,0 +1,205 @@
+<!--pages/index/task/question.wxml-->
+<view class="question-container {{!showResult || isPassed ? '' : 'fail'}}">
+  <nav-bar></nav-bar>
+  <image wx:if="{{ true }}" class="header-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%A1%B6%E9%83%A8%E8%83%8C%E6%99%AF.png?sign=e8cba6a8ef806f2b4eba0d13ecc54581&t=1772283121"></image>
+  <view class="question-bg"></view>
+  <!-- 顶部 -->
+  <view class="header">
+    <image class="header-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E4%B8%BB%E6%A0%87%E9%A2%98%20(1).svg?sign=ed24a1bd21872812bc6353acdabe0bb0&t=1772285919"></image>
+  </view>
+  
+  <!-- 加载中 -->
+  <block wx:if="{{ loading }}">
+    <view class="loading-wrap">
+      <text>加载中...</text>
+    </view>
+  </block>
+  
+  <!-- 答题页面 -->
+  <block wx:elif="{{ !showResult && questions.length > 0 }}">
+    <view class="main-wrap">
+      <!-- 答题进度条 -->
+      <view class="progress-bg">
+        <view class="progress" style="width: {{ progress }}%"></view>
+      </view>
+      
+      <!-- 当前题目 -->
+      <view class="question-item">
+        <!-- 第几题和题的类型 -->
+        <view class="question-progress-wrap">
+          <view class="question-progress">
+            <view class="question-dot-1"></view>
+            <view class="question-dot-2"></view>
+            <view class="question-progress-text">{{ currentQuestionIndex + 1 }}/{{ questions.length }}</view>
+          </view>
+          <view 
+            class="question-single" 
+            wx:if="{{ questions[currentQuestionIndex].question_type === 'single_choice' }}"
+          >单选题</view>
+          <view 
+            class="question-judgment" 
+            wx:if="{{ questions[currentQuestionIndex].question_type === 'true_false' }}"
+          >判断题</view>
+        </view>
+        
+        <!-- 题目 -->
+        <view class="question-title">{{ questions[currentQuestionIndex].question }}</view>
+        
+        <!-- 单选 -->
+        <view wx:if="{{ questions[currentQuestionIndex].question_type === 'single_choice' }}" class="single-answer-wrap">
+          <view class="single-answer-inner">
+            <view 
+              wx:for="{{ questions[currentQuestionIndex].options }}" 
+              wx:key="index" 
+              class="single-answer-item {{ selectedAnswer === item.letter ? 'selected' : '' }} {{ showAnswerResult ? (selectedAnswer === item.letter ? (isCorrect ? 'right' : 'wrong') : (item.letter === correctAnswer ? 'right' : '')) : '' }}"
+              data-question-id="{{ questions[currentQuestionIndex].id }}"
+              data-answer="{{ item.letter }}"
+              bindtap="selectAnswer"
+            >
+              <!-- 正确 -->
+              <image wx:if="{{showAnswerResult && ((selectedAnswer === item.letter && isCorrect) || correctAnswer === item.letter)}}" class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E6%AD%A3%E7%A1%AE%E8%83%8C%E6%99%AF.png?sign=5ea36e706628cfcab147721596bc9eb3&t=1773732616"></image>
+              <!-- 错误 -->
+              <image wx:elif="{{showAnswerResult && selectedAnswer === item.letter && !isCorrect}}" class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E9%94%99%E8%AF%AF%E8%83%8C%E6%99%AF.png?sign=f1fc0cbd4a848846d91ce1b9f6064c80&t=1773732586"></image>
+              <!-- 选择 -->
+              <image wx:elif="{{selectedAnswer === item.letter}}" class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E8%A2%AB%E9%80%89%E4%B8%AD%E8%83%8C%E6%99%AF.png?sign=2372ed17a124e86b9a5aff6db09c24c2&t=1773732475"></image>
+              <!-- 未选择 -->
+              <image wx:else class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E8%83%8C%E6%99%AF.png?sign=8da81018d75d06bc8b3039db88c79dc9&t=1773731080"></image>
+              <view wx:if="{{selectedAnswer === item.letter || !showCheckButton && item.letter === correctAnswer}}" class="single-answer-num">{{ item.letter }}</view>
+              <view wx:else class="single-answer-num">
+                <image wx:if="{{item.letter === 'A'}}" class="single-answer-num-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAiCAYAAADVhWD8AAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABJFJREFUeAHNWMlO21AUvUCYBZh5pmaSgFVYIBASqgEJsSMfgJT0C5IdS4TgB/oluF9QswM28AU0YkZMZp5J77HyosfjOTi0lXoly7H9huNz7uQQ5WAFBQWR/Pz8VF5envbAs1AolGptbU3Nzs6ez8/PG7msn5/LYN4wmkqlfJ/j2cvLC11dXdHh4aHB1zP0L8CUlJSYvHgk2xgG653v7+8Bhi4uLmL0L8DwG1uvr6+UDYhgDeycnp7isHKRKjAY3igqNvV5nvkN0JBqe3sbLEXpb4KBRLyBpW6azYRUZ2dnEQpogcAw7TNBQQgDOwzEk2ppaelLkDlBZUrIF5AKB4c6cSgTh/S7CQB/e3tLu7u75LpujP4GmPLy8vDz87OpbgQQlZWVVFtbCxm1vvT09EQnJyfwnxgFsA/BPD4+xnX3AaCjo4N6e3uprq7OY0k1RBWHNx0dHZmLi4sW/SkY4bhvJrEszBh1dnbSwMAAGLILCwvfzRVS7e/v0/n5+YcJMCsYfnvkFhO/ZRnAQlVVlcdMT0+Pw9ffwZTOIBWiisHE6E/AMM2ZHCGiCaDAAqRpaWmhtrY2Z3Nz0ykrK3N1jiyk2tvbM+bm5iz6LBhmRZsjSktLqaGhgRobG+HATvqeDafWGXIOpGLJ4vQZMPz2MWbjXSrH21dUVHhA+JycmppawX32oRU1qsRvjkYv5/CRtTz4gkHF1SU6vL1hGNTU1ASfcqRHNkDKYMR8nFEeDg4ODFFWAoNJp3+tREVFRZ5E9fX1+G2L++w3bnFxsaMLcdjDw8OH5UELBhVaOzgd0mAFyY5ZWlGA2gwocy1YEn2OKA+JRMIIDIZZicrRIy+OrFtTU4PwdsbHx115HgP5IfuNLLOQCuWBx8QDgUk3UZa8SGZwOnSvr68pmUza6lyWKsmnpK40YB0h1fHxsUVBwGSr0KjEnLxoY2OD1tbWVnRjOHxteb7q0CKqdOUhpAGT0G2CRQGGKzA2dJkFg33GUsfd3d1dqPLIL4PywAmQuru7v/ItxxcMFmcwJmlMLIr0zgcc8Cd9wjCfZaKbmxu89IL87I1M6P792sr0c+11tjmqgR1RHjgBWr5gENIffYrorrPNUYHKTRdH14wWDCo0DzT9FkQkoUAGOZCldeEtTEjFjhyTy0NIGuCbptWuDsB0eQiG5HZ5eel1eGBAB0YEws7OjsE1LkxpR/bAcK0xeIEY+bDC7QH19fXR4OCgB0hO+Soo5JKtrS1aX1/3PlXAgrwWxuMsvh74PP8GDGsX8dMdE9FI9ff30/DwsMt9zKaubxEfeNymei0GJ0WDC2NYBiP7mCgPzGAYUi0sLLhCpqiKXBh8AGxwE0XV1dX29PT0NwpgIyMjJjP6i/NOBoAqKTI5KjnnHOz/PRQOh01GZ4nB6hlv2dXVRc3Nzag9DgW01dXV5NDQUJLnmH6si2aM94l4YCYmJixOQL6Logqj1+W/OeArPygHGxsbs5mZBCTURZdwgfb2dmt5edkITU5OxoXeMpViEpwVEcQMOaOjo24OWIirOsAnVIlkQGAnvX6c/if7DbUJtzGKO0i2AAAAAElFTkSuQmCC"></image>
+                <image wx:elif="{{item.letter === 'B'}}" class="single-answer-num-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAiCAYAAACnSgJKAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABJJJREFUeAHNV9lKG2EUPolx3+K+m4iCO6ioqBeSgBfqhbb4ALVv0L6AtW9g74XoAwgFXyC9ERGRBC/Eq04Fd9S4707P9ze//JnOZEbbQg8Mk/zbd5bvnP+MKz09Xb+7u6M/EZfLhZfmdrtjuq5rKSkpET43yu9wjMVyY0ZGhs6b//rDiugwzOv1hvwspuBY4OQgp4DGMY/HoxcWFuptbW3TLwJ3Cmq3FgpUV1fr4+PjIRXbHY+XqXD8fi1yu4kPoNTUVEpLSxNvPBjDHM6Qa83k8fGREPqzs7PJqampd3Lck2wThElDeXl5VFpaStnZ2ZJcAuz29pbOz8/p9PSULi8v6eHhwfKc+/t7Ojk5wZ5J/jsvwMlGYGFNTQ319fVRbW2t+A8FAHR1dUUHBwe0ublJGxsbdHR0JKw0k6enJ6EA7w8sLCz4JiYmftiCw7VFRUXU1NREzc3NYeZIguUAZEZ3XFxceNmtCeBqOBAeGTYe9/OQNbi6Ea4H6PDwcNBqfW9v7ydWdFodk/txFoARvvz8fKT3L4WsDlM32vECsrKy8pndqpGFIeBLRUWF8GJmZuZpUnApiNX19TUdHx/bLQUPNOMY3A1Lq6qqqKGhAZZrwWAw4ggcJNnf36fV1VW7pX6Od0AdgMUA5hynrq4uamxspNzc3LCc96gLje6VrN7d3SUmlCUqxzrAHgoZ94NcZWVl1NPTA04ga1D7PyeAW8UVY3iQUnA9E++7ybyXLfYa9+JMgKM++Hw+Ki8vB2nfDwwMaAngOMSOWHEgP71AZGXb2tqKccw/jI2NfU1Y4PRikQ9bn/BfPlY1PScnR2erP5kp57K7z8FWuA/EkdVNegKWgRMoNnibVTeZ41yItLq6uunl5eV5W3AZBgAjP+vr66m4uFgoI8EBiNp+eHhIe3t7Ih1xllmNgAJgfWtr68fFxcUZMY9mAppbCYpDe3s7DQ0NiTxVyyssRRZsb2/T+vo6ra2ticwwu2CgCIdAMJ/PC87MzIRtbzW5CWxltwVQ61W5ubmBRzp4/A1bHoD1ZuDAwVpcRMwbcCBse7FIgbsHBwe/WUxj/Aun0SQrETIqLw2UnuLQBGZnZ322Fc5pbYcsLS3NcUWMqGPqXvxGxQQvONyBpJ0MBLUdi3FdOhHmTyzZPPDiXZHfbVZSVUH8wOZoNEpOhJX1W80hdHyjCRIji36LuVEZgO/s7Ijymkw4j9FMTBuroAybzHfc5wUFBQCP2RJOkgQ9GmseMlvDh3dwH+eHDiZzz0qgmZB1nj0QccR2xD0uk/QKgbvhak5VamlpEUWLrY86TrXXCKzFk5WVRfhoQYHhjwfUjbnOzs7YPwEHoGwYuXkQwLjP8fD9jm85cad7pHbqtaoy3iwb1DiqFsqPC5RgVMWSkhLhalgLd1dWVsZ4zdv+/n5NgMP/8mIxU8JYJFTF8BudLR558wEUbAap0O+j1wcGeyDC65+BBfjIyIhlo2/mTlUZCS6BQSowWrbIeLMXwjw3193dPW88zzM6Ovp8oGqZ0bVWY1KB+HebhvzldwTf6Pz7KzeOP+h/lJ9ANJ/WSfJWvAAAAABJRU5ErkJggg=="></image>
+                <image wx:elif="{{item.letter === 'C'}}" class="single-answer-num-img" src="data:image/png;base64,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"></image>
+                <image wx:elif="{{item.letter === 'D'}}" class="single-answer-num-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABC1JREFUeAHVV0lLI1EQrrRx36LgvkVwRXFBFAUPCXjRUzx4HucXyBw8q//A64Cg/0DmHyQ3bzp49DAdQVT0EPe4Zr7vjS/0tL0k6hym4NHJ61dVX9WrrQPFxcWZh4cH+QClAoGAiZUyDGMPzwSf6XTazIm7pKQkA6ZPXcFgMFNWVrYbCoW++AKgB/wEwqKcFNvPEUh1dfWv9vb2L+8CkKtir7MFBQWZqqqqTE9Pz2YkEgnZ9Rs45Aouk8n8OWQYAmuksLBQioqK1JP/ua/59Vk7vby8yPX1tZyeni7e3t7uxmKxv0AE3RizB6AIdyl1dXVSWlqqFFIoA/fq6kouLi4EguXp6ckVBPdvbm4kmUyGcSXb2IrqdwG/LCgvL5f+/n6ZnJyU5uZmgUsVAAo8OzsT0zTl4OBATk5OBJGv3rkRvdfV1SXj4+Pftra21rlXAAtXn5+fXZkQzQrA1NRUamhoaKe1tdVsaWkxAcbE71RTU1MjMkkBokfoiax1tuslOO6Bd3JhYeF7IpFIB90U86B26et9783MzETt57a3t8P39/exu7u7Fdx16OjoSLRB1ivR8l7jIdTb27uE7TXDDYBm1la4Bev8/Ly5vLy8jqscbWxsNOkNL3m87vPzcwHoRf53BZAv4U5ZDb9WVFSIV2bprMAKb2xsdPgCIHIvgVba2dmJI0jjfqkN61XMgCJZAE5MuSq2EgGwPngRYwQxw+eIoRU55bBfjXAi8Pz0O0MAj4+PzJiQoRW9x1onggf29G8nmdTFRRDwVNiwvnCijwBzkkl5XExtPnPKgnyugtXQft5uBKspAaj64ibIypSPF1ANQ/YaYgdExaywrBmu3dDKlI8HcLdZAE58zBAqrqysZHNLGbkIz8cDkDfsJZOyWKxqamo4i5ifVgk1wQMRu0IrsSNSeW1tLa8i/qlBCNeGASDmxkv303q29fr6enogafi5V5dO1m8/QqNZcXtHPYx+Wt/R0SEY08xoNLpn+KUMu9fx8bHs7++LF8G6Vcha9ALA4QYDqlrIgjj338wDdkAEcHh46OoBzIcjcPuSm3JtEO8eg4wMDAxIW1sbAa85ArATS+bl5SXXCJg2LUA5XI6gnof9ZHCIbWhoEExUamEu3MKEbOYEgPQ651HhouRBtF4rHx0dVXMlrUfwrekzOQF4D+mCQ+XDw8MyPT0tfX19jINVzJfmPwGgmgsUw0JV6TC0yuDgoIyNjQk+TLhH5WtWnqDuTrol21uzV5ZoXqYXFxUjvQSTsnR2diql3d3dKu9Rdt8oVwB4WH8XOAGx9wSrUjYVRjddzQLD6kZ5OtVYbJhuOLM6MTGREAcKzs7Oitd3gd16DYIAqFy7mwvRrb6i+Bug4vzmcFOcBTA3NyfW7mVvoU7Xob8J9WCBZSLaU5wHOREB2A9EfUr+B/oNLtYk7iUV8mQAAAAASUVORK5CYII="></image>
+              </view>
+              <view class="single-answer">{{ item.value }}</view>
+            </view>
+          </view>
+        </view>
+        <!-- 判断 -->
+        <view wx:if="{{ questions[currentQuestionIndex].question_type === 'true_false' }}" class="single-answer-wrap judgment">
+          <view 
+            class="single-answer-item {{ selectedAnswer === 'A' ? 'selected' : '' }} {{ showAnswerResult ? (selectedAnswer === 'A' ? (isCorrect ? 'right' : 'wrong') : (correctAnswer === 'A' ? 'right' : '')) : '' }}"
+            data-question-id="{{ questions[currentQuestionIndex].id }}"
+            data-answer="A"
+            bindtap="selectAnswer"
+          >
+            <!-- 选正确 正确 -->
+            <image wx:if="{{showAnswerResult && (correctAnswer === 'A' || (selectedAnswer === 'A' && isCorrect))}}" class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E6%AD%A3%E7%A1%AE%E8%83%8C%E6%99%AF.png?sign=5ea36e706628cfcab147721596bc9eb3&t=1773732616">
+            </image>
+            <!-- 选正确 错误 -->
+            <image wx:elif="{{showAnswerResult && selectedAnswer === 'A' && !isCorrect}}" class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E9%94%99%E8%AF%AF%E8%83%8C%E6%99%AF.png?sign=f1fc0cbd4a848846d91ce1b9f6064c80&t=1773732586"></image>
+            <!-- 选正确 选择 -->
+            <image wx:elif="{{selectedAnswer === 'A'}}" class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E8%A2%AB%E9%80%89%E4%B8%AD%E8%83%8C%E6%99%AF.png?sign=2372ed17a124e86b9a5aff6db09c24c2&t=1773732475"></image>
+            <!-- 选正确 未选择 -->
+            <image wx:else class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E8%83%8C%E6%99%AF.png?sign=8da81018d75d06bc8b3039db88c79dc9&t=1773731080"></image>
+            
+            <!-- 对勾 -->
+            <image wx:if="{{showAnswerResult}}"  class="judgment-answer-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E5%AF%B9%E5%8B%BE%E6%AD%A3%E7%A1%AE.png?sign=7d45f1dccee2a54868969b6729dc0f9b&t=1773736651"></image>
+            <image wx:else class="judgment-answer-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E5%AF%B9%E5%8B%BE.png?sign=471ba2166836bfbe6283225e4fa1b83d&t=1773736349"></image>
+            <view class="single-answer">正确</view>
+          </view>
+          <view 
+            class="single-answer-item {{ selectedAnswer === 'B' ? 'selected' : '' }} {{ showAnswerResult ? (selectedAnswer === 'B' ? (isCorrect ? 'right' : 'wrong') : (correctAnswer === 'B' ? 'right' : '')) : '' }}"
+            data-question-id="{{ questions[currentQuestionIndex].id }}"
+            data-answer="B"
+            bindtap="selectAnswer"
+          >
+            <!-- 选错误 正确 -->
+            <image wx:if="{{showAnswerResult && (correctAnswer === 'B' || (selectedAnswer === 'B' && isCorrect))}}" class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E6%AD%A3%E7%A1%AE%E8%83%8C%E6%99%AF.png?sign=5ea36e706628cfcab147721596bc9eb3&t=1773732616"></image>
+            <!-- 选错误 错误 -->
+            <image wx:elif="{{showAnswerResult && selectedAnswer === 'B' && !isCorrect}}" class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E9%94%99%E8%AF%AF%E8%83%8C%E6%99%AF.png?sign=f1fc0cbd4a848846d91ce1b9f6064c80&t=1773732586"></image>
+            <!-- 选错误 选择 -->
+            <image wx:elif="{{selectedAnswer === 'B'}}" class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E8%A2%AB%E9%80%89%E4%B8%AD%E8%83%8C%E6%99%AF.png?sign=2372ed17a124e86b9a5aff6db09c24c2&t=1773732475"></image>
+            <!-- 选错误 未选择 -->
+            <image wx:else class="single-answer-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%80%89%E9%A1%B9%E8%83%8C%E6%99%AF.png?sign=8da81018d75d06bc8b3039db88c79dc9&t=1773731080"></image>
+            
+            <!-- 叉× -->
+            <image wx:if="{{showAnswerResult}}" class="judgment-answer-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E5%B7%AE%E9%94%99%E8%AF%AF.png?sign=6a2014e99b9d6f84348e033915a88c48&t=1773736309"></image>
+            <image wx:else class="judgment-answer-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E5%B7%AE.png?sign=b6b2f17c86e489ac991b4fd1a5839378&t=1773736436"></image>
+            <view class="single-answer">错误</view>
+          </view>
+        </view>
+      </view>
+      <!-- 结果状态背景 -->
+      <view wx:if="{{showAnswerResult && isCorrect}}" class="result-status-bg"></view>
+      <view wx:elif="{{showAnswerResult && !isCorrect}}" class="result-status-bg wrong"></view>
+      <!-- 按钮区域 -->
+      <view class="btn-wrap">
+        <!-- 选择阶段 -->
+        <view wx:if="{{ showCheckButton }}" class="btn {{ checkButtonDisabled ? 'disabled' : '' }}" bindtap="checkQuestion">
+        </view>
+        
+        <!-- 答题正确 -->
+        <view wx:if="{{ showContinueButton }}" class="answer-result">
+          <view wx:if="{{currentQuestionIndex < questions.length - 1}}" class="btn correct" bindtap="nextQuestion">
+            <image class="btn-continue" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E7%BB%A7%E7%BB%AD%E6%8C%89%E9%92%AE.png?sign=da72d250ffe81e3d40039e407e9dce5b&t=1773734896"></image>
+          </view>
+          <view wx:else class="btn correct" bindtap="nextQuestion"><image class="btn-continue" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E7%BB%93%E6%9D%9F%E6%8C%89%E9%92%AE.png?sign=a1f3daa7e6635c9de3db3570a530422b&t=1773740303"></image></view>
+        </view>
+        
+        <!-- 答题错误 -->
+        <view wx:if="{{ showGotItButton }}" class="answer-result">
+          <view wx:if="{{currentQuestionIndex < questions.length - 1}}" class="btn wrong" bindtap="gotIt">
+            <image class="btn-continue" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E7%BB%A7%E7%BB%AD%E6%8C%89%E9%92%AE.png?sign=da72d250ffe81e3d40039e407e9dce5b&t=1773734896"></image>
+          </view>
+          <view wx:else class="btn wrong" bindtap="gotIt">
+            <image class="btn-continue" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E7%BB%93%E6%9D%9F%E6%8C%89%E9%92%AE.png?sign=a1f3daa7e6635c9de3db3570a530422b&t=1773740303"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 答对结果 -->
+  <block wx:elif="{{ showResult && isPassed }}">
+    <view class="complete-wrap">
+      <image class="complete-head-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E6%AD%A3%E7%A1%AE.png?sign=40914f3d8f246c8edb2deeb0f799d124&t=1772437761"></image>
+      <image class="complete-face" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E6%AD%A3%E7%A1%AEicon.png?sign=5f7313d6cd126983dfb6b23e1ca0ebd3&t=1772437777"></image>
+      <view class="complete-inner {{ isPassed ? 'pass' : '' }}">
+        <view class="complete-bg-top"></view>
+        <view class="complete-bg-bottom"></view>
+        <view class="complete-title">恭喜你</view>
+        <view class="right-num">答对 {{ correctCount }} 道题</view>
+        <view class="total-num">共{{ totalCount }}题</view>
+        <view class="fut-wrap">
+          <image class="fut-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%AB%98%E6%B8%85fut%E5%B8%81.png?sign=2153eec0f7f454c4275adf348094c70c&t=1772451859"></image>
+          <view class="fut-value">+{{ rewardAmount }}</view>
+        </view>
+      </view>
+    </view>
+    <view class="btn-wrap">
+      <view class="btn btn-complete" bindtap="completeQuiz">
+        <image class="btn-continue" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E5%AE%8C%E6%88%90%E6%8C%89%E9%92%AE2.png?sign=b0cd330aa81662c321c9e984d0d561af&t=1773741156"></image>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 答错结果 -->
+  <block wx:elif="{{ showResult && !isPassed }}">
+    <view class="complete-wrap">
+      <image class="light-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E5%8F%91%E5%85%89%E8%83%8C%E6%99%AF.svg?sign=81b18750d283e6308081415b9bb66d93&t=1772453302"></image>
+      <image class="complete-head-icon wrong" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%94%99%E8%AF%AF.png?sign=eedc7c7e19328160e9740e938aa29a0b&t=1772452638"></image>
+      <image class="complete-face wrong" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E9%94%99%E8%AF%AFface.png?sign=75201a1afc11b5fd8376f44fa0dd2e14&t=1772452673"></image>
+      <view class="complete-inner {{ isPassed ? '' : 'fail' }}">
+        <image class="complete-bg-top" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/image%2014.png?sign=86d8b9d105252c2ddc065133d526b4b6&t=1772456982"></image>
+        <view class="complete-bg-bottom wrong"></view>
+        <view class="complete-title">很遗憾</view>
+        <view class="right-num">答对 {{ correctCount }} 道题</view>
+        <view class="total-num">共{{ totalCount }}题</view>
+        <view class="fut-wrong">未能获得FUT币</view>
+      </view>
+    </view>
+    <view class="btn-wrap">
+      <view class="btn btn-complete" bindtap="completeQuiz">
+        <image class="btn-continue" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%AD%94%E9%A2%98%E5%AE%8C%E6%88%90%E6%8C%89%E9%92%AE2.png?sign=b0cd330aa81662c321c9e984d0d561af&t=1773741156"></image>
+        </view>
+    </view>
+  </block>
+  
+  <!-- 无题目 -->
+  <block wx:else>
+    <view class="empty-wrap">
+      <text>暂无题目</text>
+    </view>
+  </block>
+</view>

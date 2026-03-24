@@ -1,0 +1,57 @@
+<!--pages/login.wxml-->
+<view class="login-container">
+  <view class="login-title-wrap">
+    <image class="login-title" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%A1%B6%E9%83%A8title.svg?sign=00c01749ca78c30c2c3e171c1dcc0576&t=1773495558" />
+  </view>
+  <view class="login-content">
+    <view class="login-buttons">
+      <button 
+        wx:if="{{agreementChecked}}"
+        class="login-btn wechat-login-btn" 
+        open-type="getPhoneNumber"
+        bindgetphonenumber="onLogin"
+      >手机号快捷登录</button>
+      <button 
+        wx:if="{{!agreementChecked}}"
+        class="login-btn wechat-login-btn" 
+        bindtap="wechatLogin"
+      >手机号快捷登录</button>
+      <button class="login-btn guest-login-btn" bindtap="guestLogin">游客模式</button>
+    </view>
+    <view class="protocal-wrap" bindtap="toggleAgreement">
+      <image class="protocal-select" src="{{agreementChecked ? 'https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/selected.webp?sign=198128278725ab3303cc78445134b3c5&t=1770604649' : 'https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/unselect.webp?sign=cd13d14b232e30c667353531260a5f23&t=1770604198'}}"></image>
+      <text class="protocal-text">已阅读并同意</text>
+      <text class="protocal-link" catchtap="showAgreement">用户协议</text>
+      <text class="protocal-text">和</text>
+      <text class="protocal-link" catchtap="showPrivacy">隐私政策</text>
+    </view>
+  </view>
+</view>
+
+<!-- 用户协议弹窗 -->
+<view class="agreement-modal" wx:if="{{showAgreementModal}}" catchtap="closeAgreementModal">
+  <view class="agreement-modal-content" catchtap="stopPropagation">
+    <view class="agreement-modal-inner">
+      <view class="agreement-modal-border"></view>
+      <view class="agreement-modal-border-highlight">
+        <view class="agreement-modal-border-highlight-mask"></view>
+      </view>
+      <view class="modal-corner"></view>
+      <view class="agreement-modal-title">用户协议及隐私保护</view>
+      <view class="agreement-modal-text-wrap">
+        <view class="agreement-modal-text">为保障你的合法权益，请阅读并同意</view>
+        <view class="agreement-modal-link">用户协议</view>
+        <view class="agreement-modal-text">和</view>
+        <view class="agreement-modal-link">隐私政策</view>
+      </view>
+      <view class="agreement-modal-buttons">
+        <button 
+          class="primary-btn agree-btn" 
+          open-type="getPhoneNumber"
+          bindgetphonenumber="onLogin"
+        >同意并登录</button>
+        <button class="disagree-btn" bindtap="disagreeAgreement">不同意</button>
+      </view>
+    </view>
+  </view>
+</view>

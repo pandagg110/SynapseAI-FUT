@@ -1,0 +1,28 @@
+/* components/navBar.wxss */
+.header-wrap {
+  text-align: center;
+  top: 110rpx;
+  left: 0;
+  width: 100%;
+  position: fixed;
+  height: 48rpx;
+  z-index: 9;
+  .back-icon-wrap {
+    width: 48rpx;
+    height: 48rpx;
+    flex-shrink: 0;
+    position: absolute;
+    left: 32rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .back-icon {
+      width: 15.556rpx;
+      height: 25.456rpx;
+    }
+  }
+  .title {
+    font-size: 32rpx;
+    color: #fff;
+  }
+}

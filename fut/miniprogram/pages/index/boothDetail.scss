@@ -1,0 +1,391 @@
+/* pages/index/boothDetail.scss */
+.booth-detail-container {
+  background-color: #0B0B0D;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 148rpx;
+  .booth-detail-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: calc(100vw * 356 / 393);
+  }
+  .booth-header-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 46rpx;
+    padding: 0 32rpx;
+    z-index: 1;
+    .booth-code {
+      border-radius: 8rpx;
+      border: 2rpx solid #66A3FF;
+      color: #66A3FF;
+      font-size: 24rpx;
+      padding: 4rpx 12rpx;
+    }
+    .check-point-wrap {
+      display: flex;
+      align-items: center;
+      margin-left: 32rpx;
+      .check-point-icon {
+        width: 24rpx;
+        height: 24rpx;
+      }
+      .check-point-text {
+        margin-left: 8rpx;
+        font-size: 22rpx;
+        color: #FFB020;
+        white-space: nowrap;
+      }
+    }
+  }
+  .booth-icon-wrap {
+    align-self: center;
+    width: 256rpx;
+    height: 256rpx;
+    border-radius: 66rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: 48rpx;
+    border: 2rpx solid rgba(255, 255, 255, 0.40);
+    // border-image-source: linear-gradient(315deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.4) 100%);
+    background-color: rgba(148, 7, 0, 0.13);
+    backdrop-filter: blur(21rpx);
+    z-index: 1;
+    .booth-icon {
+      width: 256rpx;
+      height: 256rpx;
+      border-radius: 66rpx;
+    }
+  }
+  .booth-name {
+    font-size: 40rpx;
+    font-weight: 500;
+    color: #F2F2F4;
+    margin-top: 48rpx;
+    text-align: center;
+    z-index: 1;
+  }
+  .booth-tag-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 16rpx;
+    .booth-tag {
+      display: flex;
+      padding: 4rpx 24rpx;
+      justify-content: center;
+      align-items: center;
+      height: 46rpx;
+      border-radius: 46rpx;
+      background-color: #202028;
+      color: #7B7B85;
+      font-size: 22rpx;
+      line-height: 1.5;
+      margin-right: 20rpx;
+      z-index: 1;
+      &.first {
+        color: #FF2D2D;
+        background-color: rgba(255, 45, 45, 0.15);
+      }
+    }
+  }
+  /* 展台介绍 */
+  .booth-intro-wrap-top-box-shadow {
+    position: absolute;
+    width: 100vw;
+    height: 78rpx;
+    top: 604rpx;
+    background: linear-gradient(180deg, rgba(11, 11, 13, 0) 0%, #0B0B0D 100%);
+  }
+  .booth-intro-wrap-container {   
+    position: relative; 
+    &::before {
+      content: "";
+      background: url(https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%97%E8%A1%A8%E8%83%8C%E6%99%AF.jpg?sign=7c2217b5aa952cfe6c942f0b5b46abda&t=1772264079);
+      background-size: 100% 100%;
+      position: absolute;
+      top: 56rpx;
+      right: 88rpx;
+      width: 356rpx;
+      height: 128rpx;
+      z-index: 1;
+    }    
+    .booth-item-border {
+      position: absolute;
+      top: 56rpx;
+      right: 108rpx;
+      width: 310rpx;
+      height: 2rpx;
+      background-image: linear-gradient(90deg, rgba(255, 106, 45, 0.00) 0%, #FF2D2D 50%, rgba(255, 106, 45, 0.00) 100%);
+      z-index: 1;
+    }
+  }
+  .booth-intro-wrap {
+    padding: 40rpx;
+    border-radius: 32rpx;
+    border: 2rpx solid #26262C;
+    background-color: #16161A;
+    margin: 56rpx 32rpx 32rpx;
+    position: relative;
+    max-height: calc(100vh - 900rpx);
+    overflow-y: auto;
+    &::-webkit-scrollbar {
+      width: 8rpx;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 4rpx;
+    }
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
+    .intro-title {
+      color: #F2F2F4;
+      font-size: 32rpx;
+      font-weight: 500;
+    }
+    .intro-content {
+      color: #B9B9C0;
+      font-size: 28rpx;
+      margin-top: 24rpx;
+    }
+    /* 互动任务 */
+    .task-wrap {
+      border-top: 2rpx dashed #222228;
+      margin-top: 48rpx;
+      padding-top: 48rpx;
+      .task-title {
+        color: #F2F2F4;
+        font-size: 32rpx;
+        font-weight: 500;
+      }
+      .task-list {
+        .task-item {
+          margin-top: 24rpx;
+          background-color: #1C1C21;
+          border-radius: 32rpx;
+          padding: 32rpx;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          .task-info-wrap {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            .task-value-wrap {
+              width: 80rpx;
+              height: 80rpx;
+              background-color: #27272E;
+              border-radius: 16rpx;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              .task-value-icon {
+                width: 56rpx;
+                height: 56rpx;
+                flex-shrink: 0;
+                margin-top: -20rpx;
+              }
+              .task-value {
+                font-family: Roboto Condensed;
+                font-weight: 600;
+                font-size: 21rpx;
+                color: #FFB020;
+                &.consume {
+                  color: #3CFFB2;
+                }
+              }
+            }
+            .task-info {
+              margin-left: 24rpx;
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              .task-name-wrap {
+                display: flex;
+                align-items: center;
+                .task-name {
+                  color: #F2F2F4;
+                  font-weight: 500;
+                }
+                .task-limit {
+                  margin-left: 12rpx;
+                  background-color: #27272E;
+                  border-radius: 8rpx;
+                  color: #7B7B85;
+                  font-size: 22rpx;
+                  padding: 0 12rpx;
+                  height: 40rpx;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                }
+              }
+              .task-desc {
+                margin-top: 8rpx;
+                font-weight: 400;
+                font-size: 23rpx;
+                color: #B9B9C0;
+              }
+            }
+          }
+          .task-btn {
+            width: 92rpx;
+            height: 52rpx;
+            border-radius: 26rpx;
+            border: 2rpx solid #FF2D2D;
+            font-size: 26rpx;
+            color: #FF2D2D;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            &.complete {
+              border-color: #7B7B85;
+              color: #7B7B85;
+            }
+          }
+        }
+        .no-tasks {
+          margin-top: 64rpx;
+          text-align: center;
+        }
+      }
+    }
+  }
+  /* 二维码弹窗样式 */
+  .modal-sub-title {
+    margin-top: 18rpx;
+    color: #7B7B85;
+    text-align: center;
+    font-size: 24rpx;
+  }
+  .qr-code-container {
+    padding: 48rpx 32rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .qr-code {
+      width: 466rpx;
+      height: 466rpx;
+      margin-bottom: 32rpx;
+    }
+    .loading {
+      width: 300rpx;
+      height: 300rpx;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #7B7B85;
+      margin-bottom: 32rpx;
+    }
+    .countdown {
+      font-size: 24rpx;
+      color: #FF2D2D;
+      margin-bottom: 32rpx;
+      &.expired {
+        color: #7B7B85;
+      }
+    }
+    .refresh-btn {
+      display: flex;
+      align-items: center;
+      .refresh-icon {
+        width: 36rpx;
+        height: 36rpx;
+        margin-right: 16rpx;
+      }
+      .refresh-text {
+        color: #B9B9C0;
+      }
+    }
+  }
+
+  .modal-inner {
+    border: 2rpx solid #26262C;
+    // border: 2rpx solid;
+    // border-image-source: linear-gradient(0deg, #26262C, #26262C), linear-gradient(141.08deg, rgba(255, 255, 255, 0.3) 3.84%, rgba(255, 255, 255, 0) 18.67%);
+  }
+  
+  /* 参与奖励/消费成功弹窗样式 */
+  .result {
+    .modal-content {
+      align-self: flex-end;
+      margin-bottom: 32rpx;
+      .modal-bg {
+        position: absolute;
+        top: -316rpx;
+        left: -79rpx;
+        width: 880rpx;
+        height: 880rpx;
+        border-radius: 35962000rpx;
+        opacity: 0.2;
+        background: #096;
+        filter: blur(200rpx);
+        z-index: 1;
+        &.consume {
+          background: #E7000B;
+        }
+      }
+      .modal-corner {
+        z-index: 2;
+        width: 194rpx;
+        height: 194rpx;
+        top: -130rpx;
+        left: -36rpx;
+      }
+      .modal-inner {
+        border: 2px solid #26262C;
+        padding: 64rpx 32rpx;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+        background-color: #16161A;
+      }
+      .modal-icon {
+        width: 192rpx;
+        height: 192rpx;
+        border-radius: 50%;
+        background: rgba(0, 188, 125, 0.10);
+        box-shadow: 0 0 60rpx 0 rgba(16, 185, 129, 0.20);
+      }
+      .modal-title {
+        margin-top: 32rpx;
+        color: #F2F2F4;
+        font-size: 40rpx;
+        font-weight: 600;
+      }
+      .modal-text {
+        margin-top: 24rpx;
+        color: #B9B9C0;
+        font-size: 28rpx;
+        display: flex;
+        align-items: center;
+        .modal-text-type {
+          color: #3CFFB2;
+          margin: 0 16rpx;
+          &.consume {
+            color: #FF6467;
+          }
+        }
+      }
+      .btn {
+        margin-top: 64rpx;
+        z-index: 2;
+      }
+    }
+  }
+}

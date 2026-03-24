@@ -1,0 +1,27 @@
+.el-pagination {
+  &.is-background {
+    .btn-prev {
+      background-color: @background-color;
+      border: 1px solid @border-color;
+      &:disabled {
+        background-color: transparent;
+        border: none;
+      }
+    }
+    .btn-next {
+      background-color: @background-color;
+      border: 1px solid @border-color;
+      &:disabled {
+        background-color: transparent;
+        border: none;
+      }
+    }
+    .el-pager {
+      li {
+        &.is-active {
+          background-color: @main-active-color;
+        }
+      }
+    }
+  }
+}

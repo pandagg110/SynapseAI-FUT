@@ -1,0 +1,17 @@
+.el-menu {
+    background-color: transparent;
+    border: none;
+    .el-menu-item {
+        border: 1px solid @border-color;
+        background-color: @background-color;
+        border-radius: 4px;
+        height: 30px;
+        margin-bottom: 20px;
+        color: @text-color;
+        &.is-active {
+            border: 1px solid @main-active-color;
+            background-color: @main-active-color;
+            color: #ffffff;
+        }
+    }
+}

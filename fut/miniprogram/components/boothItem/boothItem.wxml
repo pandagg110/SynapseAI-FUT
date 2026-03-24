@@ -1,0 +1,24 @@
+<!--components/boothItem/boothItem.wxml-->
+<view class="booth-item" bindtap="onBoothClick">
+  <view class="booth-item-border"></view>
+  <image class="booth-item-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%97%E8%A1%A8%E8%83%8C%E6%99%AF.jpg?sign=7c2217b5aa952cfe6c942f0b5b46abda&t=1772264079"></image>
+  <view class="booth-icon-wrap">
+    <image class="booth-icon" src="{{booth.image}}"></image>
+  </view>
+  <view class="booth-info-wrap">
+    <view class="booth-info">
+      <text class="booth-name">{{booth.wx_nickname || booth.name}}</text>
+      <text class="booth-code">{{booth.code}}</text>
+    </view>
+    <view class="booth-intro">{{booth.description}}</view>
+    <view class="booth-details">
+      <view class="booth-tag-wrap">
+        <view wx:for="{{booth.tags || []}}" wx:key="index" class="booth-tag {{index === 0 ? 'first' : ''}}">{{item.name}}</view>
+      </view>
+      <view wx:if="{{booth.is_checkpoint}}" class="check-point-wrap">
+        <image class="check-point-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%9B%86%E7%AB%A0%E7%82%B9Icon.png?sign=f67e385c3dfb9a57306f6aeea240ac9e&t=1773236052"></image>
+        <view class="check-point-text">集章点</view>
+      </view>
+    </view>
+  </view>
+</view>

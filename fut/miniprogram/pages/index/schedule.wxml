@@ -1,0 +1,40 @@
+<!--pages/index/schedule.wxml-->
+<view class="schedule-container">
+  <nav-bar title="大会议程"></nav-bar>
+  <!-- 大会议程 -->
+  <view class="schedule-wrap">
+    <view 
+      wx:for="{{dateList}}" 
+      wx:key="index" 
+      class="schedule-date-item {{currentDateIndex === index ? 'active' : ''}}" 
+      bindtap="switchDate" 
+      data-index="{{index}}"
+    >
+      <view class="schedule-num">{{item.num}}</view>
+      <view class="schedule-date">{{item.date}}</view>
+    </view>
+  </view>
+  
+  <!-- 议程图片 -->
+  <view class="agenda-image-container">
+    <image 
+      wx:if="{{currentDateIndex === 0 && agenda.first_day_image}}" 
+      src="{{agenda.first_day_image}}" 
+      class="agenda-image" 
+      mode="widthFix"
+      data-url="{{agenda.first_day_image}}"
+      bindtap="previewImg"
+    />
+    <image 
+      wx:if="{{currentDateIndex === 1 && agenda.second_day_image}}" 
+      src="{{agenda.second_day_image}}" 
+      class="agenda-image" 
+      mode="widthFix"
+      data-url="{{agenda.second_day_image}}"
+      bindtap="previewImg"
+    />
+    <view wx:if="{{(currentDateIndex === 0 && !agenda.first_day_image) || (currentDateIndex === 1 && !agenda.second_day_image)}}" class="no-image">
+      暂无议程图片
+    </view>
+  </view>
+</view>

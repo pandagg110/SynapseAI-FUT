@@ -1,0 +1,72 @@
+<!--pages/index/ticket/myTicket.wxml-->
+<view class="my-ticket-container">
+  <nav-bar></nav-bar>
+  <view class="my-ticket-bg"></view>
+  <view class="header">温馨提示：1人1票，扫码入场</view>
+  
+  <!-- 二维码 -->
+  <view class="qrcode-wrap" wx:if="{{userTickets.length > 0}}">
+    <view class="item-border"></view>
+    <image class="item-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%97%E8%A1%A8%E8%83%8C%E6%99%AF.jpg?sign=7c2217b5aa952cfe6c942f0b5b46abda&t=1772264079"></image>
+    <view wx:if="{{userTickets.length > 1}}" class="ticket-num-wrap">
+      <text class="current-ticket">{{currentTicketIndex + 1}}</text>
+      <text class="total-ticket">/{{userTickets.length}}张</text>
+    </view>
+    <view class="qrcode-title">扫码入场</view>
+    <view class="qrcode-sub-title">（动态二维码 使用截屏无法校验入场）</view>
+    <image class="qrcode-turn-icon left" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/arrow.svg?sign=7531b94f2cd2f3cd4e5c269f67c13a84&t=1772267122" bindtap="switchToPrevTicket" wx:if="{{userTickets.length > 1 && currentTicketIndex > 0}}"></image>
+    <image class="qrcode-turn-icon right" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/arrow.svg?sign=7531b94f2cd2f3cd4e5c269f67c13a84&t=1772267122" bindtap="switchToNextTicket" wx:if="{{userTickets.length > 1 && currentTicketIndex < userTickets.length - 1}}"></image>
+    <view class="qrcode-body-wrap">
+      <view 
+        class="qrcode-item" 
+        wx:for="{{userTickets}}" 
+        wx:key="index" 
+        wx:if="{{index == currentTicketIndex}}"
+      >
+        <image class="qrcode" src="{{item.qr_code}}"></image>
+        <view class="qrcode-refresh-btns" bindtap="handleToRefreshQrcode">        
+          <image class="btn-icon" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMuNjQxNjMgMi45NTVDNC44MTAyOSAxLjk0NDUxIDYuMzMzNzIgMS4zMzMyNSA3Ljk5OTkyIDEuMzMzMjVDMTEuNjgxOCAxLjMzMzI1IDE0LjY2NjYgNC4zMTgwMiAxNC42NjY2IDcuOTk5OTJDMTQuNjY2NiA5LjQyMzk4IDE0LjIyMDEgMTAuNzQzOCAxMy40NTk0IDExLjgyN0wxMS4zMzMzIDcuOTk5OTJIMTMuMzMzM0MxMy4zMzMzIDUuMDU0NCAxMC45NDU1IDIuNjY2NTkgNy45OTk5MiAyLjY2NjU5QzYuNTY2NDYgMi42NjY1OSA1LjI2NTEgMy4yMzIxIDQuMzA2NzQgNC4xNTIyTDMuNjQxNjMgMi45NTVaTTEyLjM1ODIgMTMuMDQ0OUMxMS4xODk1IDE0LjA1NTMgOS42NjYxMiAxNC42NjY2IDcuOTk5OTIgMTQuNjY2NkM0LjMxODAyIDE0LjY2NjYgMS4zMzMyNSAxMS42ODE4IDEuMzMzMjUgNy45OTk5MkMxLjMzMzI1IDYuNTc1ODIgMS43Nzk3OCA1LjI1NjAzIDIuNTQwNDUgNC4xNzI4OEw0LjY2NjU4IDcuOTk5OTJIMi42NjY1OUMyLjY2NjU5IDEwLjk0NTUgNS4wNTQ0IDEzLjMzMzMgNy45OTk5MiAxMy4zMzMzQzkuNDMzMzggMTMuMzMzMyAxMC43MzQ3IDEyLjc2NzcgMTEuNjkzMSAxMS44NDc3TDEyLjM1ODIgMTMuMDQ0OVoiIGZpbGw9IiNGRjJEMkQiLz4KPC9zdmc+Cg=="></image>
+          <button class="refresh-btn">
+            刷新二维码
+          </button>
+        </view>
+        <!-- 核销后展示 -->
+        <image wx:if="{{item.status === 'expired'}}" class="end-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%B7%B2%E7%BB%93%E6%9D%9F.png?sign=9f50b47cbaea0d16d438035fe4eaf88d&t=1772268852"></image>
+        <view class="ticket-name">{{item.ticket_name}}</view>
+        <view class="ticket-time">{{item.ticket_date}}</view>
+        <view class="ticket-seat">{{item.seat_number || item.ticket_info.seat_number}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 无票提示 -->
+  <view class="no-ticket" wx:else>
+    <view class="no-ticket-icon"></view>
+    <view class="no-ticket-text">暂无票务信息</view>
+  </view>
+  
+  <!-- 购票人信息 -->
+  <view class="info-wrap" wx:if="{{userTickets.length > 0}}">
+    <view class="item-border"></view>
+    <image class="item-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%97%E8%A1%A8%E8%83%8C%E6%99%AF.jpg?sign=7c2217b5aa952cfe6c942f0b5b46abda&t=1772264079"></image>
+    <view class="info-title">已绑参会人</view>
+    <view class="name-wrap">
+      <view class="name">{{userTickets[currentTicketIndex].attendee_name}}</view> 
+      <view class="id-card">{{userTickets[currentTicketIndex].attendee_id_card}}</view>
+    </view>
+    <view class="ticket-info">购票信息</view>
+    <view class="ticket-info-item">
+      <view class="ticket-label">订单号：</view>
+      <view class="ticket-value">{{userTickets[currentTicketIndex].order_no}}</view>
+      <view class="copy-btn" bindtap="copyOrderId" data-order-id="{{userTickets[currentTicketIndex].order_no}}">复制</view>
+    </view>
+    <view class="ticket-info-item">
+      <view class="ticket-label">出票时间：</view>
+      <view class="ticket-value">{{userTickets[currentTicketIndex].create_time}}</view>
+    </view>
+    <view class="ticket-info-item">
+      <view class="ticket-label">联系手机：</view>
+      <view class="ticket-value">{{userTickets[currentTicketIndex].contact_phone}}</view>
+    </view>
+  </view>
+</view>

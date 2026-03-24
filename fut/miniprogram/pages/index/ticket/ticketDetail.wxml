@@ -1,0 +1,113 @@
+<!--pages/index/ticket/ticketDetail.wxml-->
+<view class="order-detail-container">
+  <nav-bar title="订单详情"></nav-bar>
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <view wx:else>
+    <view class="order-status">{{order.status_text}}</view>
+    <view wx:if="{{order.status === 'paid'}}" class="order-tips">通过票夹验票入场</view>
+    <view class="order-item-wrap {{ order.status === 'timeout' || order.status === 'pending' || order.status === 'paid' ? 'has-button' : '' }}">
+      <view class="order-item first">
+        <view class="order-name">{{order.ticket_name}}</view>
+        <view class="split"></view>
+        <view class="item-row">
+          <view>全价票 x{{order.quantity}}张</view>
+          <view class="ticket-value">￥{{order.total_amount / 100}}</view>
+        </view>
+        <view class="item-row time-row">
+          <view>时间</view>
+          <view class="time-value">{{order.ticket_date}} 8:00-20:00</view>
+        </view>
+      </view>
+      <view class="order-item">
+        <view class="split-dot-wrap">
+          <view wx:for="{{23}}" wx:key="index" class="split-dot"></view>
+        </view>
+        <view class="item-row">
+          <view class="item-label">票品类型</view>
+          <view>{{order.ticket_type}}</view>
+        </view>
+        <view class="split"></view>
+        <view class="item-row">
+          <view class="item-label">联系电话</view>
+          <view>{{maskedPhone}}</view>
+        </view>
+      </view>
+      <view class="order-item">
+        <view class="item-row">
+          <view class="item-label">单价</view>
+          <view>￥{{order.unit_price / 100}}</view>
+        </view>
+        <view class="item-row num-row">
+          <view class="item-label">数量</view>
+          <view>x{{order.quantity}}</view>
+        </view>
+        <view class="split"></view>
+        <view></view>
+        <view class="item-row">
+          <view class="pay-label">应付款</view>
+          <view class="pay-value">￥{{order.total_amount / 100}}</view>
+        </view>
+      </view>
+      <view class="order-item">
+        <view class="item-row">
+          <view class="item-label">订单号</view>
+          <view class="order-no-wrap">
+            <view class="order-no">{{order.order_no}}</view>
+            <view class="copy-btn" bindtap="copyOrderId" data-order-id="{{order.order_no}}">复制</view>
+          </view>
+        </view>
+        <view wx:if="{{order.status === 'paid' || order.status === 'refunded'}}" class="item-row pay-row">
+          <view class="item-label">支付时间</view>
+          <view>{{order.created_at}}</view>
+        </view>
+        <view wx:if="{{order.status === 'paid' || order.status === 'refunded'}}" class="item-row pay-row">
+          <view class="item-label">支付方式</view>
+          <view>微信支付</view>
+        </view>
+      </view>
+    </view>
+    <!-- 操作按钮区 -->
+    <view wx:if="{{order.status === 'timeout' || order.status === 'pending' }}" class="btn-wrap">
+      <view class="btn-buy" bindtap="buyAgain">再次购买</view>
+    </view>
+    <view wx:elif="{{order.status === 'paid'}}" class="btn-wrap">
+      <view wx:if="{{order.pay_type === 'wechat' && canRefund}}" class="btn-refund" bindtap="onShowRefundModal">退款</view>
+      <view class="btn-my-ticket" bindtap="goMyTicket">查看票夹</view>
+    </view>
+  </view>
+
+  <!-- 退款确认弹窗 -->
+  <view class="agreement-modal" wx:if="{{showRefundModal}}" catchtap="closeRefundModal">
+    <view class="agreement-modal-content" catchtap="stopPropagation">
+      <view class="modal-corner"></view>
+      <view class="close-wrap" bindtap="closeRefundModal">
+        <image class="close-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%85%B3%E9%97%AD2.png?sign=86bf312a7b9810a0ca2881a5073327da&t=1774059774"></image>
+      </view>
+      <view class="agreement-modal-title">确认退款信息</view>
+      <view class="order-wrap">
+        <view class="order-no-wrap">
+          <view class="order-no">订单号:{{order.order_no}}</view>
+          <view class="order-status">{{order.status_text}}</view>
+        </view>
+        <view class="ticket-name">{{order.ticket_name}}</view>
+        <view class="ticket-time">{{order.ticket_date}} 8:00-20:00</view>
+      </view>
+      <view class="refund-info">
+        <view class="refund-path">
+          <text class="refund-path-name">退回支付渠道</text>
+          <text class="refund-price">￥{{refundAmount / 100}}</text>
+        </view>
+        <view wx:if="{{refundPercentage < 100}}" class="refund-note">
+          <text>根据退票时间，当前退款比例为 {{refundPercentage}}%</text>
+        </view>
+        <view class="btn btn-refund" bindtap="submitRefund" data-refundOrder="{{order}}">立即退款</view>
+        <view class="agreement-wrap">
+          <view class="agreement-text">
+            提交代表您已阅读并同意
+            <text class="agreement-modal-link" catchtap="showRefundRule">《AIFUT票类产品退票规则》</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

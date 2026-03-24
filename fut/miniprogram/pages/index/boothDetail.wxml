@@ -1,0 +1,110 @@
+<!--pages/index/boothDetail.wxml-->
+<view class="booth-detail-container">
+  <image class="booth-detail-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%B1%95%E5%8F%B0%E8%AF%A6%E6%83%85%E8%83%8C%E6%99%AF.png?sign=bb805444592761e45ea4a94c53e23395&t=1771491552"></image>
+  <nav-bar title="展台导览"></nav-bar>
+  <view class="booth-header-wrap">
+    <view class="booth-code">{{booth.code}}</view>
+    <view wx:if="{{booth.is_checkpoint}}" class="check-point-wrap">
+      <image class="check-point-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%9B%86%E7%AB%A0%E7%82%B9Icon.png?sign=f67e385c3dfb9a57306f6aeea240ac9e&t=1773236052"></image>
+      <view class="check-point-text">集章点</view>
+    </view>
+  </view>
+  <view class="booth-icon-wrap">
+    <image class="booth-icon" src="{{booth.image}}"></image>
+  </view>
+  <view class="booth-name">{{booth.wx_nickname || booth.name}}</view>
+  <view class="booth-tag-wrap">
+    <view wx:for="{{booth.tags}}" wx:key="id" class="booth-tag {{index === 0 ? 'first' : ''}}">
+      {{item.name}}
+    </view>
+  </view>
+  <!-- 展台介绍 -->
+  <view class="booth-intro-wrap-top-box-shadow"></view>
+  <view class="booth-intro-wrap-container">
+    <view class="booth-item-border"></view>
+    <view class="booth-intro-wrap">
+      <view class="intro-title">关于展台</view>
+      <text class="intro-content">{{booth.description}}</text>
+      <!-- 互动任务 -->
+      <view class="task-wrap">
+        <view class="task-title">互动任务</view>
+        <view class="task-list">
+          <view wx:for="{{tasks}}" wx:key="id" class="task-item">
+            <view class="task-info-wrap">
+              <view class="task-value-wrap">
+                <image class="task-value-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%87%91%E5%B8%81.png?sign=23ab83d2de656b7ee4abe75a8c106482&t=1772114028"></image>
+                <view 
+                  wx:if="{{item.coin_type === 'consume'}}" 
+                  class="task-value consume"
+                >-{{item.coin_amount}}</view>
+                <view wx:else class="task-value">+{{item.coin_amount}}</view>
+              </view>
+              <view class="task-info">
+                <view class="task-name-wrap">
+                  <view class="task-name">{{item.name}}</view>
+                  <view class="task-limit">限制1次</view>
+                </view>
+                <view class="task-desc">{{item.description}}</view>
+              </view>
+            </view>
+            <view wx:if="{{item.completed}}" class="task-btn complete">已参与</view>
+            <view 
+              wx:else
+              class="task-btn" 
+              bindtap="showTaskTradeCode" 
+              data-taskid="{{item.id}}" 
+              data-taskname="{{item.name}}"
+              data-tasktype="{{item.coin_type}}" 
+              data-taskamount="{{item.coin_amount}}"
+            >参与</view>
+          </view>
+          <view wx:if="{{tasks.length === 0}}" class="no-tasks">
+            暂未开启
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 交易码弹窗 -->
+  <view wx:if="{{showTradeCodeModal}}" class="modal-overlay" catchtap="closeTradeCodeModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="close-wrap" bindtap="closeTradeCodeModal">
+        <image class="close-icon" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTExLjk5OTcgMTAuNTg2NUwxNi45NDk1IDUuNjM2NzJMMTguMzYzNyA3LjA1MDkzTDEzLjQxMzkgMTIuMDAwN0wxOC4zNjM3IDE2Ljk1MDRMMTYuOTQ5NSAxOC4zNjQ2TDExLjk5OTcgMTMuNDE0OUw3LjA0OTk2IDE4LjM2NDZMNS42MzU3NCAxNi45NTA0TDEwLjU4NTUgMTIuMDAwN0w1LjYzNTc0IDcuMDUwOTNMNy4wNDk5NiA1LjYzNjcyTDExLjk5OTcgMTAuNTg2NVoiIGZpbGw9IiNGMkYyRjQiLz4KPC9zdmc+Cg=="></image>
+      </view>
+      <view class="modal-corner"></view>
+      <view class="modal-inner">
+        <view class="modal-header">
+          <view class="modal-title">FUT币交易码</view>
+          <view class="modal-sub-title">（动态二维码 使用截屏无法校验FUT币）</view>
+        </view>
+        <view class="qr-code-container">
+          <image wx:if="{{qrCodeUrl}}" class="qr-code" src="{{qrCodeUrl}}" mode="aspectFit"></image>
+          <view wx:else class="loading">生成二维码中...</view>
+          <view class="countdown" wx:if="{{countdown > 0}}">有效期：{{countdown}}秒</view>
+          <view class="countdown expired" wx:else>二维码已失效</view>
+          <view class="refresh-btn" bindtap="refreshTradeCode">
+            <image class="refresh-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%B7%E6%96%B0.svg?sign=3049ca5c461fdea69b98e359e9de138e&t=1772694078"></image>
+            <view class="refresh-text">刷新二维码</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 参与奖励成功 -->
+  <view wx:if="{{showSuccessModal}}" class="modal-overlay result" catchtap="closeResultModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view wx:if="{{currentTaskType === 'consume'}}" class="modal-bg consume"></view>
+      <view wx:else class="modal-bg"></view>
+      <image class="modal-corner" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%A5%96%E5%8A%B1%E6%88%90%E5%8A%9F%E8%83%8C%E6%99%AF%E8%A7%92.svg?sign=08d63c96300bffaf03f9eca06db378b5&t=1772950235"></image>
+      <view class="modal-inner">
+        <image wx:if="{{currentTaskType === 'consume'}}" class="modal-icon consume" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%B6%88%E8%B4%B9%E6%88%90%E5%8A%9F.png?sign=390bdb00d77725a838e98ec25e0088ff&t=1772951583"></image>
+        <image wx:else class="modal-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%A5%96%E5%8A%B1%E6%88%90%E5%8A%9F.png?sign=b705d808808c53b1b9fd0f53f43fa02d&t=1772950473"></image>
+        <view class="modal-title">恭喜你！参与成功！</view>
+        <view class="modal-text">你获得了<text wx:if="{{currentTaskType === 'consume'}}" class="modal-text-type consume">{{currentTaskAmount}} FUT</text><text wx:else class="modal-text-type">{{currentTaskAmount}} FUT</text>币</view>
+        <view class="btn" catchtap="closeResultModal">知道了</view>
+      </view>
+    </view>
+  </view>
+</view>

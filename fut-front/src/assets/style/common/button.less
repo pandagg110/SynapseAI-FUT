@@ -1,0 +1,14 @@
+.el-button {
+    &:active {
+        box-shadow: 4px 4px 12px #c5c5c5, -4px -4px 12px #ffffff;
+    }
+    &--primary {
+        background-color: @main-active-color;
+        border: 1px solid @main-active-color;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 5px 15px rgba(64, 158, 255, 0.3);
+        }
+    }
+}

@@ -1,0 +1,264 @@
+<!--pages/admin/staff.wxml-->
+<view class="admin-container">
+  <!-- 切换身份 -->
+  <view 
+    wx:if="{{userInfo.user_type !== 'staff'}}" 
+    class="toggle-role-wrap"
+    bindtap="toggleRole"
+  >
+    <image class="toggle-role-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%87%E6%8D%A2%E8%BA%AB%E4%BB%BD.svg?sign=134a58b99bfe102cdb2391a08dd1cd66&t=1772965855"></image>
+    <view class="toggle-role-text">切换至用户</view>
+  </view>
+  
+  <!-- 展台工作人员 -->
+  <block wx:if="{{staffType === 'booth'}}">
+    <!-- 所属展台信息 -->
+    <view class="booth-info-wrap">
+      <view class="booth-name">{{boothInfo ? boothInfo.name : '暂无所属展台'}}</view>
+      <view class="booth-no">{{boothInfo ? boothInfo.code : ''}}</view>
+    </view>
+    <!-- FUT币收支统计 -->
+    <view class="total-wrap">
+      <view class="total-split"></view>
+      <view class="total-item">
+        <view class="total-name-wrap">
+          <view class="total-name-split"></view>
+          <view class="total-name">今日收入</view>
+        </view>
+        <view class="total-num">{{stats.today_income}}</view>
+      </view>
+      <view class="total-item middle">
+        <view class="total-name-wrap">
+          <view class="total-name-split consume"></view>
+          <view class="total-name">今日发放</view>
+        </view>
+        <view class="total-num">{{stats.today_expense}}</view>
+      </view>
+      <view class="total-item">
+        <view class="total-name-wrap">
+          <view class="total-name-split num"></view>
+          <view class="total-name">交易笔数</view>
+        </view>
+        <view class="total-num">{{stats.total_transactions}}</view>
+      </view>
+    </view>
+    <!-- 可滚动区域 -->
+    <view class="scroll-block">
+      <!-- 收发扫码 -->
+      <view class="scan-qrcode-wrap">
+        <view class="scan-qrcode-item" bindtap="scanReceiveCoin">
+          <view class="scan-item-bg"></view>
+          <view class="scan-item-bottom"></view>
+          <image class="scan-item-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%89%AB%E7%A0%81%E6%94%B6%E5%8F%91%E5%B8%81.png?sign=bd569dc2d03e093d9ace1263049059ee&t=1772974571"></image>
+          <view class="scan-name">扫码收币</view>
+          <view class="scan-name-en">RECEIVE FUT</view>
+        </view>
+        <view class="scan-qrcode-item pay" bindtap="scanSendCoin">
+          <view class="scan-item-bg"></view>
+          <image class="scan-item-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%89%AB%E7%A0%81%E6%94%B6%E5%8F%91%E5%B8%81.png?sign=bd569dc2d03e093d9ace1263049059ee&t=1772974571"></image>
+          <view class="scan-name">扫码发币</view>
+          <view class="scan-name-en">AIRDROP FUT</view>
+        </view>
+      </view>
+      <!-- 交易记录 -->
+      <view class="record-wrap">
+        <view class="record-title">最近交易</view>
+        <view class="record-list">
+          <view wx:for="{{transactions}}" wx:key="index" class="record-item">
+            <view class="record-main">
+              <!-- 收入图标 -->
+              <image wx:if="{{item.type === 'consume'}}" class="record-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%80%81%E5%87%BAFUT.png?sign=f1ac629eed8fcebb9a71017e68fa27d0&t=1774059095"></image>
+              <!-- 支出图标 -->
+              <image wx:else class="record-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%94%B6%E5%85%A5FUT.png?sign=579ef1af34db9b86571a3ec2f13e833e&t=1774058900"></image>
+              <view class="record-info">
+                <view class="record-name">{{item.description}}</view>
+                <view class="record-user">@{{item.user_name}} {{item.created_at.substring(11, 16)}}</view>
+              </view>
+            </view>
+            <view wx:if="{{item.type === 'consume'}}" class="record-value">+{{item.amount}}</view>
+            <view wx:else class="record-value pay">-{{item.amount}}</view>
+          </view>
+          <view wx:if="{{transactions.length === 0}}" class="record-empty">
+            <image class="no-data-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/FUT%E5%B8%81%E6%97%A0%E4%BA%A4%E6%98%93%E5%9B%BE%20(1).png?sign=faa025b50d4033f137de5d1893a1f871&t=1772962986"></image>
+            <view class="record-empty-text">暂无交易记录</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 收付币弹窗 -->
+    <view wx:if="{{inputShowModal}}" class="modal-overlay input-modal">
+      <view class="input-header">
+        <view class="input-tips">{{scanType === 'receive' ? '设置收币数量' : '设置发币数量'}}</view>
+        <view class="input {{inputValue === '' ? 'none' : ''}}">{{inputValue === '' ? '0' : inputValue}}</view>
+        <view class="input-underline"></view>
+      </view>
+      <view class="keyboard-wrap">
+        <!-- 键盘区域 -->
+        <view class="keyboard-list">
+          <view 
+            wx:for="{{9}}"
+            wx:key="index"
+            class="keyboard-item {{isTaskTransaction ? 'disabled' : ''}}"
+            bindtap="{{isTaskTransaction ? '' : 'handleKeyboardClick'}}"
+            data-value="{{item + 1}}"
+          >{{item + 1}}</view>
+          <view class="keyboard-item {{isTaskTransaction ? 'disabled' : ''}}" bindtap="{{isTaskTransaction ? '' : 'handleKeyboardClick'}}" data-value=".">.</view>
+          <view class="keyboard-item {{isTaskTransaction ? 'disabled' : ''}}" bindtap="{{isTaskTransaction ? '' : 'handleKeyboardClick'}}" data-value="0">0</view>
+          <view class="keyboard-item back {{isTaskTransaction ? 'disabled' : ''}}" bindtap="{{isTaskTransaction ? '' : 'handleBackspace'}}">
+            <image class="keboard-back-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%94%AE%E7%9B%98%E5%90%8E%E9%80%80.svg?sign=aec3b676ad8fa47111aec73053895390&t=1772979447"></image>
+          </view>
+        </view>
+        <view class="btn-wrap">
+          <view class="btn-cancel" bindtap="closeInputModal">取消</view>
+          <view class="btn-confirm" bindtap="handleConfirm">确认</view>
+        </view>
+      </view>
+    </view>
+    <!-- 收/发币成功 -->
+    <view wx:if="{{resultShowModal}}" class="modal-overlay result-modal">
+      <!-- 收币 -->
+      <block wx:if="{{scanType === 'receive'}}">
+        <view class="result-bg"></view>
+        <image class="result-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%94%B6%E5%B8%81%E6%88%90%E5%8A%9F.png?sign=3b14a5000006a9674c83d57e5c570529&t=1772981682"></image>
+        <view class="result-title">收币成功</view>
+      </block>
+      <!-- 发币 -->
+      <block wx:else>
+        <view class="result-bg pay"></view>
+        <image class="result-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%B7%A5%E4%BD%9C%E4%BA%BA%E5%91%98%E5%8F%91%E5%B8%81%E6%88%90%E5%8A%9F.png?sign=2b5ddff92fa3671ebc4c756f938afb44&t=1772984560"></image>
+        <view class="result-title">发币成功</view>
+      </block>
+      <view class="result-id">交易 ID: #{{transactionResult && transactionResult.transaction_id ? transactionResult.transaction_id : '000000'}}</view>
+      <!-- 收币 -->
+      <view wx:if="{{scanType === 'receive'}}" class="result-info">
+        <view class="result-info-split"></view>
+        <view class="result-value-text">收币数量</view>
+        <view class="result-value">+{{transactionResult && transactionResult.amount ? transactionResult.amount : 0}}</view>
+        <view class="result-value-split"></view>
+        <view class="result-item">
+          <view class="result-item-label">User</view>
+          <view class="result-item-value">@{{transactionResult && transactionResult.user_name ? transactionResult.user_name : 'unknown'}}</view>
+        </view>
+        <view class="result-item">
+          <view class="result-item-label">Time</view>
+          <view class="result-item-value">{{transactionResult && transactionResult.created_at ? transactionResult.created_at.substring(11, 16) : '00:00'}}</view>
+        </view>
+      </view>
+      <!-- 发币 -->
+      <view wx:else class="result-info pay">
+        <view class="result-info-split"></view>
+        <view class="result-value-text">发币数量</view>
+        <view class="result-value pay">-{{transactionResult && transactionResult.amount ? transactionResult.amount : 0}}</view>
+        <view class="result-value-split"></view>
+        <view class="result-item">
+          <view class="result-item-label">User</view>
+          <view class="result-item-value">{{transactionResult && transactionResult.user_name ? transactionResult.user_name : 'unknown'}}</view>
+        </view>
+        <view class="result-item">
+          <view class="result-item-label">Time</view>
+          <view class="result-item-value">{{transactionResult && transactionResult.created_at ? transactionResult.created_at : ''}}</view>
+        </view>
+        <view class="result-value-split pay"></view>
+        <view class="result-detail-text">发币明细</view>
+        <view class="result-item">
+          <view class="result-item-label">{{transactionResult && transactionResult.description ? transactionResult.description : '系统发币'}}</view>
+          <view class="result-item-value">-{{transactionResult && transactionResult.amount ? transactionResult.amount : 0}}</view>
+        </view>
+      </view>
+      <view class="btn-wrap">
+        <view class="btn-result" bindtap="returnModal">
+          <image class="btn-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E8%BF%94%E5%9B%9E%E5%B7%A5%E4%BD%9C%E5%8F%B0.png?sign=3712de27de284ebdd9004276a9bdab11&t=1772984064"></image>
+          <view class="btn-text">回到工作台</view>
+        </view>
+        <!-- 收币 -->
+        <view wx:if="{{scanType === 'receive'}}" class="btn-result continue" bindtap="closeResultModal">
+          <view class="btn-text">继续收币</view>
+          <image class="btn-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%BB%A7%E7%BB%AD%E6%94%B6%E5%8F%91%E5%B8%81.png?sign=9395f12c504e5f78edac50dc0349c830&t=1772984099"></image>
+        </view>
+        <!-- 发币 -->
+        <view wx:else class="btn-result continue pay" bindtap="closeResultModal">
+          <view class="btn-text">继续发币</view>
+          <image class="btn-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%BB%A7%E7%BB%AD%E6%94%B6%E5%8F%91%E5%B8%81.png?sign=9395f12c504e5f78edac50dc0349c830&t=1772984099"></image>
+        </view>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 礼品兑换工作人员 -->
+  <block wx:if="{{staffType === 'gift_exchange'}}">
+    <!-- 工作人员名称 -->
+    <view class="booth-info-wrap">
+      <view class="booth-name">礼品兑换工作人员</view>
+    </view>
+    <!-- 礼品兑换统计 -->
+    <view class="total-wrap">
+      <view class="total-split"></view>
+      <view class="total-item middle">
+        <view class="total-name-wrap">
+          <view class="total-name-split consume"></view>
+          <view class="total-name">今日发放</view>
+        </view>
+        <view class="total-num">{{stats.today_expense}}</view>
+      </view>
+      <view class="total-item">
+        <view class="total-name-wrap">
+          <view class="total-name-split num"></view>
+          <view class="total-name">交易笔数</view>
+        </view>
+        <view class="total-num">{{stats.total_transactions}}</view>
+      </view>
+    </view>
+    <!-- 可滚动区域 -->
+    <view class="scroll-block">
+      <!-- 礼品核销 -->
+      <view class="scan-qrcode-wrap">
+        <view class="scan-qrcode-item" bindtap="scanGift">
+          <view class="scan-item-bg"></view>
+          <view class="scan-item-bottom"></view>
+          <image class="scan-item-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%89%AB%E7%A0%81%E6%94%B6%E5%8F%91%E5%B8%81.png?sign=bd569dc2d03e093d9ace1263049059ee&t=1772974571"></image>
+          <view class="scan-name">礼品核销</view>
+          <view class="scan-name-en">GIFT VERIFY</view>
+        </view>
+      </view>
+      <!-- 核销记录 -->
+      <view class="record-wrap">
+        <view class="record-title">最近核销</view>
+        <view class="record-list">
+          <view wx:for="{{transactions}}" wx:key="index" class="record-item">
+            <view class="record-main">
+              <!-- 支出图标 -->
+              <image class="record-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%80%81%E5%87%BAFUT.png?sign=fdb51fd026c0c4b4b0b20290648f008a&t=1774058941"></image>
+              <view class="record-info">
+                <view class="record-name">{{item.gift_name}}</view>
+                <view class="record-user">用户：{{item.user_name}} {{item.verified_at ? item.verified_at.substring(11, 16) : ''}}</view>
+              </view>
+            </view>
+            <view class="record-value pay">-{{item.price}}</view>
+          </view>
+          <view wx:if="{{transactions.length === 0}}" class="record-empty">
+            <image class="no-data-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/FUT%E5%B8%81%E6%97%A0%E4%BA%A4%E6%98%93%E5%9B%BE%20(1).png?sign=faa025b50d4033f137de5d1893a1f871&t=1772962986"></image>
+            <view class="record-empty-text">暂无核销记录</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 核销结果弹窗 -->
+  <view wx:if="{{resultShowModal && staffType === 'gift_exchange'}}" class="modal-overlay result-modal">
+    <view class="result-bg pay"></view>
+    <image class="result-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%B7%A5%E4%BD%9C%E4%BA%BA%E5%91%98%E5%8F%91%E5%B8%81%E6%88%90%E5%8A%9F.png?sign=2b5ddff92fa3671ebc4c756f938afb44&t=1772984560"></image>
+    <view class="result-title">核销成功</view>
+    <view class="result-id">礼品: {{giftVerifyResult && giftVerifyResult.gift_name ? giftVerifyResult.gift_name : ''}}</view>
+    <view class="result-info pay">
+      <view class="result-value-text">消耗FUT币</view>
+      <view class="result-value pay">-{{giftVerifyResult && giftVerifyResult.price ? giftVerifyResult.price : 0}}</view>
+    </view>
+    <view class="btn-wrap">
+      <view class="btn-result single" bindtap="closeResultModal">
+        <view class="btn-text">完成</view>
+      </view>
+    </view>
+  </view>
+</view>

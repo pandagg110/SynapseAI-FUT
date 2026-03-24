@@ -1,0 +1,131 @@
+<!--pages/index/ticket/ticket.wxml-->
+<view class="ticket-container">
+  <!-- CDK兑换弹窗 -->
+  <view wx:if="{{showCdkModal}}" class="modal-overlay" catchtap="closeCdkModal">
+    <view class="cdk-modal-bg" catchtap="stopCdkPropagation">
+      <view class="modal-content">
+        <view class="close-wrap" bindtap="closeCdkModal">
+          <image class="close-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%85%B3%E9%97%AD.png?sign=1ad3653119866d2366a1f857ee427ff8&t=1772199269"></image>
+        </view>
+        <view class="modal-corner"></view>
+        <view class="cdk-modal-inner">
+          <view class="cdk-modal-header">
+            <view class="cdk-modal-title">CDK兑换</view>
+            <view class="cdk-modal-desc">请输入CDK码进行兑换</view>
+          </view>
+
+          <!-- 未兑换状态 -->
+          <view wx:if="{{!cdkResult}}" class="cdk-input-wrap">
+            <input
+              class="cdk-input"
+              type="text"
+              value="{{cdkCode}}"
+              placeholder="请输入CDK码"
+              placeholder-class="cdk-input-placeholder"
+              bindinput="onCdkInput"
+              disabled="{{cdkLoading}}"
+            />
+            <button
+              class="cdk-exchange-btn"
+              bindtap="submitCdk"
+              loading="{{cdkLoading}}"
+              disabled="{{cdkLoading}}"
+            >
+              {{cdkLoading ? '兑换中...' : '立即兑换'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <nav-bar title="我的票"></nav-bar>
+  <view class="header-wrap">
+    <view class="header-image-wrap">
+      <image class="header-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E8%B4%AD%E7%A5%A8%E8%83%8C%E6%99%AF%E5%AD%97.png?sign=481d98cb1a875a41e7c8f981f7222aed&t=1773543450"></image>
+      <image class="header-image-1" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E8%B4%AD%E7%A5%A8%E6%98%9F%E6%98%9F1.png?sign=2c05f49cb1ef44dc9fe0334b65be65df&t=1773543468"></image>
+      <image class="header-image-2" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E8%B4%AD%E7%A5%A8%E5%9B%BE%E6%A0%87.png?sign=7793b0d7d7aa8efcbcce03b4d279a216&t=1773543500"></image>
+      <image class="header-image-3" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E8%B4%AD%E7%A5%A8%E6%98%9F%E6%98%9F2.png?sign=c76b31516a0a239359bc962c342d9e2e&t=1773543483"></image>
+    </view>
+    <view class="title">解锁大会入场凭证</view>
+    <view class="time" bindtap="showTicket">点击查看（<text class="protocal">购票与退票须知</text>）</view>
+  </view>
+  <!-- 票列表 -->
+  <view class="ticket-wrap">
+    <view wx:for="{{ticketList}}" wx:key="id" class="ticket-item {{selectedTicketId === item.id ? 'active' : ''}}" bindtap="selectTicket" data-id="{{item.id}}">
+      <view class="ticket-item-border"></view>
+      <image class="ticket-item-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%97%E8%A1%A8%E8%83%8C%E6%99%AF.jpg?sign=7c2217b5aa952cfe6c942f0b5b46abda&t=1772264079"></image>
+      <image wx:if="{{selectedTicketId === item.id}}" class="active-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%A5%A8%E9%80%89%E4%B8%AD%E8%83%8C%E6%99%AF%E5%9B%BE.png?sign=b1b8ceac1d01c5d21747660e120ca71e&t=1774220087"></image>
+      <view class="ticket-info-wrap">
+        <view>
+          <view class="ticket-name-wrap">
+            <view class="ticket-name">{{item.name}}</view>
+            <view wx:if="{{item.normalStock > 0 && item.normalStock <= 10}}" class="ticket-status-wrap">
+              <image class="ticket-status-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E8%B4%AD%E7%A5%A8%E7%B4%A7%E5%BC%A0.png?sign=6202cdf97c36e707ead2ca81593e86cb&t=1773543526"></image>
+              <view class="ticket-status">余票紧张</view>
+            </view>
+            <view wx:if="{{!item.normalStock || item.normalStock === 0}}" class="ticket-done">已售罄</view>
+          </view>
+          <view class="ticket-time">{{item.dateRange}}</view>
+        </view>
+        <view class="ticket-value-wrap">
+          <view class="ticket-value">￥{{item.price / 100}}</view>
+          <view class="ticket-num">剩余：{{item.normalStock || 0}}张</view>
+        </view>
+      </view>
+      <view class="add-wrap">
+        <view wx:for="{{item.benefits}}" wx:key="index" class="add-item">{{item}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="btn-wrap">
+    <view class="cdk-btn" bindtap="cdkExchange">CDK兑换</view>
+    <view
+      class="buy-btn {{!isTicketTime ? 'disabled' : ''}}"
+      bindtap="showUnlockModal"
+      wx:if="{{selectedTicket && selectedTicket.normalStock > 0}}"
+    >立即解锁</view>
+    <view class="buy-btn disabled" wx:else>已售罄</view>
+  </view>
+</view>
+
+<!-- 购票人信息弹窗 -->
+<view class="agreement-modal" wx:if="{{showUnlockModal}}" catchtap="closeUnlockModal">
+  <view class="modal-bg" catchtap="stopPropagation">
+    <view class="agreement-modal-content">
+      <view class="modal-corner"></view>
+      <view class="agreement-modal-inner">
+        <view class="close-wrap" bindtap="closeUnlockModal">
+          <image class="close-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%85%B3%E9%97%AD.png?sign=1ad3653119866d2366a1f857ee427ff8&t=1772199269"></image>
+        </view>
+        <view class="agreement-modal-title">购票人信息</view>
+        <view class="form-wrap">
+          <view class="form-item">
+            <view class="form-label">姓名</view>
+            <input class="form-input" placeholder="请输入真实姓名" value="{{ticketInfo.name}}" bindinput="bindNameInput" />
+          </view>
+          <view class="form-item">
+            <view class="form-label">手机号</view>
+            <input class="form-input" placeholder="请输入手机号" value="{{ticketInfo.phone}}" bindinput="bindPhoneInput" />
+          </view>
+          <view class="form-item">
+            <view class="form-label">身份证号</view>
+            <input class="form-input" placeholder="请输入身份证号" value="{{ticketInfo.idCard}}" bindinput="bindIdCardInput" />
+          </view>
+        </view>
+        <view class="agreement" bindtap="toggleAgreement">
+          <image class="protocal-select" src="{{agreementChecked ? 'https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/selected.webp?sign=198128278725ab3303cc78445134b3c5&t=1770604649' : 'https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/unselect.webp?sign=cd13d14b232e30c667353531260a5f23&t=1770604198'}}"></image>
+          <view class="agreement-text">
+            我已阅读并同意
+            <text class="agreement-modal-link" catchtap="showTicket"> 购票协议 </text>
+            和
+            <text class="agreement-modal-link" catchtap="showPrivacy"> 隐私政策 </text>
+          </view>
+        </view>
+        <view class="agreement-modal-buttons">
+          <button class="primary-btn agree-btn" bindtap="submitTicketInfo" disabled="{{!agreementChecked}}">立即支付</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

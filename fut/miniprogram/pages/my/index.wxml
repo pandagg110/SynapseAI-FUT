@@ -1,0 +1,188 @@
+<!--pages/my/index.wxml-->
+<view class="my-container">
+  <image class="my-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E4%B8%AA%E4%BA%BA%E9%A1%B5%E9%9D%A2%E8%83%8C%E6%99%AF%20(1).png?sign=ca7274cac98fafe939ec4651d5593067&t=1772610216"></image>
+  <!-- 切换身份 -->
+  <view 
+    wx:if="{{userInfo.user_type !== 'staff'}}" 
+    class="toggle-role-wrap"
+    bindtap="toggleRole"
+  >
+    <image class="toggle-role-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%87%E6%8D%A2%E8%BA%AB%E4%BB%BD.svg?sign=134a58b99bfe102cdb2391a08dd1cd66&t=1772965855"></image>
+    <view class="toggle-role-text">切换至工作人员</view>
+  </view>
+  <!-- 用户头像，昵称信息 -->
+  <view class="user-info-wrap">
+    <view class="avatar-wrap" bindtap="getWxAvatarModal">
+      <image
+        class="avatar"
+        src="{{userInfo.wx_avatar || 'https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%BB%98%E8%AE%A4%E5%A4%B4%E5%83%8F.jpg?sign=9a6f802ed265beff91e6edb395d386d3&t=1772610017'}}"
+      ></image>
+      <view class="avatar-edit-wrap">
+        <image class="avatar-edit-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E7%BC%96%E8%BE%91.svg?sign=4ae2e06fa59c5e5b589359e96fd99938&t=1774219692"></image>
+      </view>
+    </view>
+    <view class="user-info">
+      <view class="nickname">{{userInfo.wx_nickname || '未登录'}}</view>
+      <view class="user-tag-wrap">
+        <view wx:for="{{ userTickets }}" wx:key="id" class="user-tag">{{item.ticket_name}}</view>
+      </view>
+    </view>
+    <view class="right-func-wrap">
+      <!-- 人工客服 -->
+      <button class="customer-wrap" open-type="contact">
+        <image class="customer-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%AE%A2%E6%9C%8D.svg?sign=407ad1dca08b25b7508afa58805cf956&t=1774334926"></image>
+        <view class="customer">人工客服</view>
+      </button>
+      <!-- 退出登录 -->
+      <image class="btn-logout" bindtap="onLogout" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%80%80%E5%87%BA.svg?sign=0797e1e10da602fa9debefb9d87aaa00&t=1774199567"></image>
+    </view>
+  </view>
+  <!-- FUT币余额 -->
+  <view class="fut-card-wrap">
+    <view class="fut-card-border"></view>
+    <view class="fut-text">FUT币余额</view>
+    <view class="fut-num">{{futBalanceStr}}</view>
+  </view>
+  <!-- 我的订单 -->
+  <view class="order-wrap-container">
+    <view class="order-wrap">
+      <view class="order-title-wrap">
+        <image class="order-title-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%88%91%E7%9A%84%E8%AE%A2%E5%8D%952.png?sign=f2a5a76dd901fc1b78a200d78f6d74cc&t=1774059612"></image>
+        <view class="order-title">我的订单</view>
+      </view>
+      <!-- 无订单 -->
+      <view wx:if="{{orderList.length === 0}}" class="no-data-wrap">
+        <image class="no-data-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%9A%82%E6%97%A0%E8%AE%A2%E5%8D%95%E5%9B%BE%E6%A0%87.png?sign=697fa55d5760c754e09161da6a6162a4&t=1773491818"></image>
+        <view class="no-data-text">暂无订单</view>
+        <view class="btn" bindtap="goBuyTicket">立即购票</view>
+      </view>
+      <!-- 有订单 -->
+      <view wx:else class="order-list">
+        <view 
+          wx:for="{{orderList}}" 
+          wx:key="id" 
+          class="order-item" 
+          data-order-id="{{item.id}}"
+          bindtap="goOrderDetail"
+        >
+          <view class="order-header">
+            <view class="order-no">订单号:{{item.order_no}}</view>
+            <view wx:if="{{item.status === 'pending'}}" class="order-status">未支付</view>
+            <view wx:else class="order-status">{{item.status_text}}</view>
+          </view>
+          <view class="order-title">{{item.ticket_name}}</view>
+          <view class="order-time">{{item.ticket_date}} 8:00-20:00</view>
+          <view class="order-info">
+            <view class="order-value-wrap">
+              <view wx:if="{{item.status === 'pending'}}" class="order-value-text">应付款</view>
+              <view wx:else class="order-value-text">实付款</view>
+              <view class="order-value">￥{{item.amount / 100}}</view>
+            </view>
+            <view class="btn-wrap">
+              <block wx:if="{{item.status === 'pending'}}">
+                <view class="btn-cancel" catchtap="cancelOrder" data-order-id="{{item.id}}">取消订单</view>
+                <view 
+                  class="btn-continue" 
+                  catchtap="continuePay" 
+                  data-order-id="{{item.id}}" 
+                  data-pay-params="{{item.payment_params}}"
+                  data-ticket-info="{{item}}"
+                >继续支付</view>
+              </block>
+              <!-- <view wx:if="{{item.status === 'paid' && item.pay_type !== 'gift' && canRefund}}" class="btn-refund" catchtap="onShowRefundModal" data-order-item="{{item}}">退款</view> -->
+              <view wx:if="{{item.status === 'paid'}}" class="btn-tiket" bindtap="goToMyTicket">查看票夹</view>
+              <view wx:if="{{item.status === 'timeout'}}" class="btn-tiket" bindtap="goBuyTicket">再次购买</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退款确认弹窗 -->
+  <view class="agreement-modal" wx:if="{{showRefundModal}}" catchtap="closeRefundModal">
+    <view class="agreement-modal-content" catchtap="stopPropagation">
+      <view class="modal-corner"></view>
+      <view class="close-wrap" bindtap="closeRefundModal">
+        <image class="close-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%85%B3%E9%97%AD2.png?sign=86bf312a7b9810a0ca2881a5073327da&t=1774059774"></image>
+      </view>
+      <view class="agreement-modal-title">确认退款信息</view>
+      <view class="order-wrap">
+        <view class="order-no-wrap">
+          <view class="order-no">订单号:{{refundOrder.order_no}}</view>
+          <view class="order-status">{{refundOrder.status_text}}</view>
+        </view>
+        <view class="ticket-name">{{refundOrder.ticket_name}}</view>
+        <view class="ticket-time">{{refundOrder.ticket_date}} 8:00-20:00</view>
+      </view>
+      <view class="refund-info">
+        <view class="refund-path">
+          <text class="refund-path-name">退回支付渠道</text>
+          <text class="refund-price">￥{{refundAmount / 100}}</text>
+        </view>
+        <view wx:if="{{refundPercentage < 100}}" class="refund-note">
+          <text>根据退票时间，当前退款比例为 {{refundPercentage}}%</text>
+        </view>
+        <view class="btn btn-refund" bindtap="submitRefund" data-refundOrder="{{refundOrder}}">立即退款</view>
+        <view class="agreement-wrap">
+          <view class="agreement-text">
+            提交代表您已阅读并同意
+            <text class="agreement-modal-link" catchtap="showRefundRule">《AIFUT票类产品退票规则》</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 获取头像弹窗 -->
+  <view wx:if="{{showAvatarModal}}" class="modal-overlay" catchtap="closeGetWxAvatarModal">
+    <view class="cdk-modal-bg" catchtap="stopAvatarPropagation">
+      <view class="modal-content">
+        <view class="close-wrap" bindtap="closeGetWxAvatarModal">
+          <image class="close-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%85%B3%E9%97%AD.png?sign=1ad3653119866d2366a1f857ee427ff8&t=1772199269"></image>
+        </view>
+        <view class="modal-corner"></view>
+        <view class="cdk-modal-inner">
+          <view class="cdk-modal-header">
+            <view class="cdk-modal-title">AIFUT申请</view>
+            <view class="cdk-modal-desc">获取你的昵称、头像和权限</view>
+          </view>
+
+          <view class="avatar-input">
+            <view wx:if="{{!avatarInput}}" class="avatar-input-placeholder">请选择头像</view>
+            <button 
+              class="avatar-wrap"
+              open-type="chooseAvatar"
+              bindchooseavatar="getUserAvatar"
+            >
+              <image
+                class="avatar"
+                src="{{avatarInput || 'https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%BB%98%E8%AE%A4%E5%A4%B4%E5%83%8F.jpg?sign=9a6f802ed265beff91e6edb395d386d3&t=1772610017'}}"
+              ></image>
+            </button>
+          </view>
+          <input
+            class="nickname-input"
+            type="nickname"
+            value="{{nicknameInput}}"
+            maxlength="10"
+            placeholder="请输入昵称"
+            placeholder-class="nickname-input-placeholder"
+            bindinput="onNicknameInput"
+          />
+
+          <view class="btns-wrap">
+            <button
+              class="cancel-btn"
+              bindtap="closeGetWxAvatarModal"
+            >拒绝</button>
+            <button
+              class="comfirm-btn primary-btn"
+              bindtap="comfirmSubmit"
+            >允许</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

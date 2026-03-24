@@ -1,0 +1,158 @@
+<!--pages/fut/fut.wxml-->
+<view class="fut-container">
+  <view class="fut-card-wrap">
+    <view class="booth-item-border"></view>
+    <view class="fut-info-wrap">
+      <view class="fut-num-wrap">
+        <view class="fut-text">FUT币余额</view>
+        <view class="fut-num">{{futBalanceStr}}</view>
+      </view>
+      <view class="fut-rule" bindtap="onRule">使用规则</view>
+    </view>
+    <view class="scan-btn-wrap">
+      <view class="btn" bindtap="showQRCode">
+        <image class="scan-btn-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/qrcode.svg?sign=8b2f15998c1417e95daf3d2e35bb9aad&t=1772680245"></image>
+        <view class="scan-pay-text">交易码</view>
+      </view>
+    </view>
+  </view>
+  <scroll-view scroll-y class="fut-scroll-view" bindscrolltolower="onReachBottom">
+    <!-- 兑换礼品，CDK兑换 -->
+    <view class="exchange-wrap">
+      <view class="exchange-item" bindtap="goGiftList">
+        <view class="exchange-item-bg"></view>
+        <view class="exchange-item-bottom"></view>
+        <image class="exchange-item-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%95%86%E5%9F%8E%E5%85%A5%E5%8F%A3%E5%9B%BE%E6%A0%87.svg?sign=030254dceee022222305439e4edb3a56&t=1773304593"></image>
+        <view class="exchange-name">兑换礼品</view>
+        <view class="exchange-name-en">EXCHANGE GIFT</view>
+      </view>
+      <view class="exchange-item cdk" bindtap="goFutExchange">
+        <view class="exchange-item-bg"></view>
+        <image class="exchange-item-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/FUT%E5%B8%81CDK%E5%85%91%E6%8D%A2%E5%9B%BE%E6%A0%87.svg?sign=39688700154b5d2678c9c819bf15498c&t=1773305037"></image>
+        <view class="exchange-name">CDKEY 兑换</view>
+        <view class="exchange-name-en">EXCHANGE FUT</view>
+      </view>
+    </view>
+    <!-- FUT收支 -->
+    <view class="record-wrap">
+      <view class="record-title">近期收支</view>
+      <view class="record-list">
+        <view wx:for="{{futCoinLog}}" wx:key="id" class="record-item">
+          <view class="record-main">
+            <!-- 收入图标 -->
+            <image wx:if="{{item.type === 'grant'}}" class="record-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%80%81%E5%87%BAFUT.png?sign=fdb51fd026c0c4b4b0b20290648f008a&t=1774058941"></image>
+            <!-- 支出图标 -->
+            <image wx:else class="record-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E6%94%B6%E5%85%A5FUT.png?sign=579ef1af34db9b86571a3ec2f13e833e&t=1774058900"></image>
+            <view class="record-info">
+              <view class="record-reason">{{item.description || (item.type === 'grant' ? '收入' : '支出')}}</view>
+              <view wx:if="{{item.booth_id}}" class="record-source">
+                <view class="record-source-no">{{item.booth_code}}</view>
+                <view class="record-source-name">{{item.source === 'ticket' ? '购票' : item.source === 'task' ? '任务' : item.source === 'booth' ? '展台' : item.source === 'gift_exchange' ? '礼品兑换' : item.source === 'cdk_exchange' ? 'CDK兑换' : '系统'}}</view>
+              </view>
+              <view class="record-time">{{item.formattedTime}}</view>
+            </view>
+          </view>
+          <view wx:if="{{item.type === 'grant'}}" class="record-value">+{{item.amount}}</view>
+          <view wx:else class="record-value disburse">-{{item.amount}}</view>
+        </view>
+        <!-- 加载更多提示 -->
+        <view wx:if="{{loadingMore}}" class="loading-more">
+          <view class="loading-text">加载中...</view>
+        </view>
+        <view wx:elif="{{!hasMore && futCoinLog.length > 0}}" class="no-more">
+          <view wx:if="{{false}}" class="no-more-text">没有更多记录了</view>
+        </view>
+        <view wx:if="{{futCoinLog.length === 0}}" class="no-record">
+          <image class="no-data-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/FUT%E5%B8%81%E6%97%A0%E6%95%B0%E6%8D%AE.png?sign=2f2835fcc3296787fbe03a74eb2e70ac&t=1773233509"></image>
+          <view class="no-record-text">暂无收支记录</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+    
+  <!-- 二维码弹窗 -->
+  <view wx:if="{{showQRCodeModal}}" class="modal-overlay" catchtap="hideQRCode">
+    <view class="cdk-modal-bg" catchtap="stopPropagation">
+      <view class="modal-content">
+        <view class="close-wrap" bindtap="hideQRCode">
+          <image class="close-icon" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTExLjk5OTcgMTAuNTg2NUwxNi45NDk1IDUuNjM2NzJMMTguMzYzNyA3LjA1MDkzTDEzLjQxMzkgMTIuMDAwN0wxOC4zNjM3IDE2Ljk1MDRMMTYuOTQ5NSAxOC4zNjQ2TDExLjk5OTcgMTMuNDE0OUw3LjA0OTk2IDE4LjM2NDZMNS42MzU3NCAxNi45NTA0TDEwLjU4NTUgMTIuMDAwN0w1LjYzNTc0IDcuMDUwOTNMNy4wNDk5NiA1LjYzNjcyTDExLjk5OTcgMTAuNTg2NVoiIGZpbGw9IiNGMkYyRjQiLz4KPC9zdmc+Cg=="></image>
+        </view>
+        <view class="modal-corner"></view>
+        <view class="modal-inner">
+          <view class="modal-header">
+            <view class="modal-title">FUT币交易码</view>
+            <view class="modal-sub-title">（动态二维码 使用截屏无法校验FUT币）</view>
+          </view>
+          <view class="qr-code-container">
+            <image wx:if="{{qrCodeUrl}}" class="qr-code" src="{{qrCodeUrl}}" mode="aspectFit"></image>
+            <view wx:else class="loading">生成二维码中...</view>
+            <view class="countdown" wx:if="{{countdown > 0}}">有效期：{{countdown}}秒</view>
+            <view class="countdown expired" wx:else>二维码已失效</view>
+            <view class="refresh-btn" bindtap="refreshQRCode">
+              <image class="refresh-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%B7%E6%96%B0.svg?sign=3049ca5c461fdea69b98e359e9de138e&t=1772694078"></image>
+              <view class="refresh-text">刷新二维码</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- CDK兑换弹窗 -->
+  <view wx:if="{{showCdkExchangeModal}}" class="modal-overlay" catchtap="hideCdkExchange">
+    <view class="cdk-modal-bg" catchtap="stopCdkPropagation">
+      <view class="modal-content">
+        <view class="close-wrap" bindtap="hideCdkExchange">
+          <image class="close-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%85%B3%E9%97%AD.png?sign=1ad3653119866d2366a1f857ee427ff8&t=1772199269"></image>
+        </view>
+        <view class="modal-corner"></view>
+        <view class="cdk-modal-inner">
+          <view class="cdk-modal-header">
+            <view class="cdk-modal-title">CDK兑换</view>
+            <view class="cdk-modal-desc">请输入12位CDK码进行兑换</view>
+          </view>
+
+          <!-- 未兑换状态 -->
+          <view wx:if="{{!cdkResult}}" class="cdk-input-wrap">
+            <input
+              class="cdk-input"
+              type="text"
+              value="{{cdkCode}}"
+              maxlength="12"
+              placeholder="请输入CDK码"
+              placeholder-class="cdk-input-placeholder"
+              bindinput="onInputCdk"
+              disabled="{{cdkLoading}}"
+            />
+            <!-- <view class="cdk-tips">CDK码为12位字母数字组合</view> -->
+            <button
+              class="cdk-exchange-btn"
+              bindtap="exchangeCdk"
+              loading="{{cdkLoading}}"
+              disabled="{{cdkLoading || cdkCode.length !== 12}}"
+            >
+              {{cdkLoading ? '兑换中...' : '立即兑换'}}
+            </button>
+          </view>
+
+          <!-- 兑换成功 -->
+          <view wx:if="{{cdkResult && cdkResult.success}}" class="cdk-result-wrap success">
+            <view class="cdk-result-icon">✓</view>
+            <view class="cdk-result-title">兑换成功</view>
+            <view class="cdk-result-amount">获得 {{cdkResult.futAmount}} FUT币</view>
+            <view class="cdk-result-balance">当前余额: {{cdkResult.remainingCoin}} FUT币</view>
+            <button class="cdk-reset-btn" bindtap="resetCdkExchange">继续兑换</button>
+          </view>
+
+          <!-- 兑换失败 -->
+          <view wx:if="{{cdkResult && !cdkResult.success}}" class="cdk-result-wrap error">
+            <view class="cdk-result-icon">×</view>
+            <view class="cdk-result-title">兑换失败</view>
+            <view class="cdk-result-message">{{cdkResult.message}}</view>
+            <button class="cdk-reset-btn" bindtap="resetCdkExchange">重新兑换</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "booth-item": "/components/boothItem/boothItem"
+  }
+}

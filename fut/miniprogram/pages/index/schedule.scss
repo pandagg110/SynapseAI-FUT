@@ -1,0 +1,67 @@
+/* pages/index/schedule.wxss */
+.schedule-container {
+  background-color: #111114;
+  height: 100vh;
+  padding: 148rpx 0 32rpx;
+  box-sizing: border-box;
+  overflow: hidden; 
+  .schedule-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 62rpx 32rpx 0;
+    .schedule-date-item {
+      display: flex;
+      padding: 0 48rpx;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: 32rpx;
+      background-color: #1C1C21;
+      width: 48%;
+      height: 118rpx;
+      box-sizing: border-box;
+      .schedule-num {
+        font-size: 24rpx;
+        color: #B9B9C0;
+        opacity: 0.7;
+      }
+      .schedule-date {
+        font-weight: 500;
+        font-size: 32rpx;
+        color: #F2F2F4;
+        margin-top: 8rpx;
+      }
+      &.active {
+        background-color: #FF2D2D;
+
+        .schedule-num {
+          color: #fff;
+        }
+      }
+    }
+  }
+  
+  .agenda-image-container {
+    margin-top: 32rpx;
+    margin-bottom: 32rpx;
+    width: 100%;
+    height: calc(100vh - 360rpx);
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow-y: auto;
+    
+    .agenda-image {
+      width: 100%;
+      border-radius: 16rpx;
+    }
+    
+    .no-image {
+      color: #B9B9C0;
+      font-size: 28rpx;
+      opacity: 0.7;
+    }
+  }
+}

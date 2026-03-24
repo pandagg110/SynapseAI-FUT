@@ -1,0 +1,44 @@
+<!--pages/index/boothList.wxml-->
+<view class="booth-list-container">
+  <nav-bar title="展台导览"></nav-bar>
+  <!-- 展台列表 -->
+  <view class="booth-wrap">
+    <view 
+      wx:for="{{dateList}}" 
+      wx:key="index" 
+      class="booth-item {{currentBoothIndex === index ? 'active' : ''}}" 
+      bindtap="switchBooth" 
+      data-index="{{index}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+  <!-- 展台列表 -->
+  <scroll-view wx:if="{{currentBoothIndex === 0}}" class="booth-list-wrap" scroll-y bindscrolltolower="onScrollToLower">
+    <!-- 展位列表 -->
+    <view class="booth-item-wrap">
+      <booth-item wx:for="{{boothList}}" wx:key="id" booth="{{item}}" bindboothClick="onBoothClick"></booth-item>
+      <!-- 加载状态提示 -->
+      <view class="load-more-tip">
+        <view wx:if="{{loadingMore}}" class="loading">
+          <text>加载中...</text>
+        </view>
+        <view wx:elif="{{!hasMore && boothList.length > 0}}" class="no-more">
+          <text>没有更多数据了</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  <!-- 展位位置 -->
+  <view wx:if="{{currentBoothIndex === 1}}" class="location-image-container">
+    <image
+      wx:if="{{locationImage}}"
+      src="{{locationImage}}"
+      class="location-image"
+      mode="heightFix"
+      data-url="{{locationImage}}"
+      bindtap="previewImg"
+    ></image>
+    <view wx:else class="no-image">暂无展位位置图片</view>
+  </view>
+</view>

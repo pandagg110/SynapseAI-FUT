@@ -1,0 +1,71 @@
+<!--pages/fut/giftList.wxml-->
+<view class="gift-list-container">
+  <nav-bar title="兑换礼品"></nav-bar>
+  <scroll-view class="gift-list-wrap" scroll-y bindscrolltolower="onScrollToLower">
+    <view class="gift-list">
+      <block wx:for="{{gifts}}" wx:key="id">
+        <view class="gift-item" data-id="{{item.id}}">
+          <image class="gift-img" src="{{item.image}}"></image>
+          <view class="gift-name">{{item.name}}</view>
+          <view class="gift-info">
+            <view class="gift-value-wrap">
+              <image class="gift-value-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%87%91%E5%B8%81.png?sign=23ab83d2de656b7ee4abe75a8c106482&t=1772114028"></image>
+              <view class="gift-value">{{item.price}}</view>
+            </view>
+            <view class="stock">库存：{{item.stock - item.exchange_count > 0 ? item.stock - item.exchange_count : 0}}</view>
+          </view>
+          <view 
+            wx:if="{{item.stock - item.exchange_count <= 0}}"
+            class="btn btn-exchange disabled"
+          >无库存</view>
+          <view wx:elif="{{!item.isExchanged}}" class="btn btn-exchange" bindtap="exchangeGift" data-id="{{item.id}}">兑换</view>
+          <view wx:elif="{{item.canShowQrcode || item.status === 'exchanged'}}" class="btn btn-exchange" bindtap="showExchangeQrcode" data-id="{{item.id}}">查看核销二维码</view>
+          <!-- <view wx:else class="gift-info {{item.isVerified ? 'disabled' : ''}}"> -->
+            <!-- <block wx:if="{{item.isVerified || item.status === 'verified'}}">
+              <view class="btn-exchange disabled">已核销</view>
+            </block>
+            <block wx:elif="{{item.canShowQrcode || item.status === 'exchanged'}}">
+              <view class="btn btn-exchange" bindtap="showExchangeQrcode" data-id="{{item.id}}">查看核销二维码</view>
+            </block> -->
+          <!-- </view> -->
+        </view>
+      </block>
+      <view wx:if="{{gifts.length === 0}}" class="empty">
+        暂无礼品
+      </view>
+      <view wx:if="{{loading}}" class="loading">
+        加载中...
+      </view>
+      <view wx:if="{{!loading && !hasMore && gifts.length > 0}}" class="no-more">
+        没有更多礼品了
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 核销二维码弹框 -->
+<view wx:if="{{showQrcodeModal}}" class="modal-overlay" catchtap="closeQrcodeModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="close-wrap" bindtap="closeQrcodeModal">
+      <image class="close-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%85%B3%E9%97%AD2.png?sign=86bf312a7b9810a0ca2881a5073327da&t=1774059774"></image>
+    </view>
+    <view class="modal-corner"></view>
+    <view class="modal-inner">
+      <view class="modal-header">
+        <view class="modal-title">核销二维码</view>
+        <view class="modal-sub-title">{{currentGiftName}}</view>
+        <view class="modal-hint">（动态二维码 使用截屏无法核销）</view>
+      </view>
+      <view class="qr-code-container">
+        <image wx:if="{{qrcodeUrl}}" class="qr-code" src="{{qrcodeUrl}}" mode="aspectFit"></image>
+        <view wx:else class="loading">生成二维码中...</view>
+        <view wx:if="{{countdown > 0}}" class="countdown">有效期：{{countdown}}秒</view>
+        <view wx:else class="countdown expired">二维码已失效</view>
+        <view class="refresh-btn" bindtap="refreshQrcode">
+          <image class="refresh-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%B7%E6%96%B0.svg?sign=3049ca5c461fdea69b98e359e9de138e&t=1772694078"></image>
+          <view class="refresh-text">刷新二维码</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

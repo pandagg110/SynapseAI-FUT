@@ -1,0 +1,10 @@
+<!--pages/index/func/meetGuide.wxml-->
+<view class="meet-guide-container">
+  <nav-bar title="参会指南"></nav-bar>
+  <view class="content">
+    <image wx:if="{{guideImage}}" class="guide-image" src="{{guideImage}}" mode="widthFix"></image>
+    <view wx:else class="no-data">
+      <view class="no-data-text">暂无参会指南图片</view>
+    </view>
+  </view>
+</view>

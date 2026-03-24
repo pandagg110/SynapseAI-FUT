@@ -1,0 +1,7 @@
+<!-- 自定义tabBar组件 -->
+<view class="tab-bar">
+  <view wx:for="{{list}}" wx:key="index" class="tab-bar-item {{selected === index ? 'active' : ''}}" bindtap="switchTab" data-index="{{index}}">
+    <image wx:if="{{selected === index}}" class="tab-bar-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/tabbar%E8%83%8C%E6%99%AF.png?sign=b759c8813d11a33a6fbdaf9ac444a2c0&t=1773385859" />
+    <text class="tab-bar-text">{{item.text}}</text>
+  </view>
+</view>

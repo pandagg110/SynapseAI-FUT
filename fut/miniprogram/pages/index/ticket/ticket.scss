@@ -1,0 +1,409 @@
+/* pages/index/ticket/ticket.wxss */
+.ticket-container {
+  background-color: #0B0B0D;
+  height: 100vh;
+  padding: 0 31rpx 62rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  .header-wrap {
+    margin-top: 178rpx;
+    flex-shrink: 0;
+    .header-image-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 456rpx;
+      .header-bg {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 638rpx;
+        height: 196rpx;
+      }
+      .header-image-1 {
+        width: 88rpx;
+        height: 88rpx;
+        align-self: start;
+      }
+      .header-image-2 {
+        width: 456rpx;
+        height: 456rpx;
+        z-index: 1;
+      }
+      .header-image-3 {
+        width: 64rpx;
+        height: 64rpx;
+        align-self: flex-end;
+      }
+    }
+    .title {
+      text-align: center;
+      font-size: 44rpx;
+      font-weight: 600;
+    }
+    .time {
+      margin-top: 16rpx;
+      text-align: center;
+      color: #7B7B85;
+      font-size: 28rpx;
+      margin-bottom: 20rpx;
+      .protocal {
+        color: #f2f2f4;
+      }
+    }
+  }
+  .ticket-wrap {
+    padding-top: 12rpx;
+    overflow-y: auto;
+    .ticket-item {
+      margin-top: 32rpx;
+      padding: 32rpx;
+      border-radius: 32rpx;
+      border: 2rpx solid #26262C;
+      background-color: #16161A;
+      box-shadow: 0 8rpx 8rpx 0 rgba(0, 0, 0, 0.25);
+      position: relative;
+      &.active {
+        border-color: rgba(255, 45, 45, 0.50);
+        overflow: hidden;
+        .active-bg {
+          position: absolute;
+          left: -16rpx;
+          top: -6rpx;
+          width: calc(100% + 32rpx);
+          height: calc(100% + 28rpx);
+          border-radius: 32rpx;
+        }
+      }
+      .ticket-item-border {
+        position: absolute;
+        top: 0;
+        right: 70rpx;
+        width: 310rpx;
+        height: 2rpx;
+        background-image: linear-gradient(90deg, rgba(255, 106, 45, 0.00) 0%, #FF2D2D 50%, rgba(255, 106, 45, 0.00) 100%);
+        z-index: 1;
+      }
+      .ticket-item-bg {
+        position: absolute;
+        top: 0;
+        right: 40rpx;
+        width: 356rpx;
+        height: 128rpx;
+        z-index: 1;
+      }
+      .ticket-info-wrap {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        z-index: 1;
+        .ticket-name-wrap {
+          display: flex;
+          align-items: center;
+          .ticket-name {
+            color: #F2F2F4;
+            font-size: 32rpx;
+            font-weight: 500;
+          }
+          .ticket-status-wrap {
+            background-color: #FF2D2D;
+            border-radius: 36rpx;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 140rpx;
+            height: 36rpx;
+            margin-left: 16rpx;
+            .ticket-status-icon {
+              width: 24rpx;
+              height: 24rpx;
+            }
+            .ticket-status {
+              font-size: 20rpx;
+            }
+          }
+          .ticket-done {
+            margin-left: 16rpx;
+            width: 92rpx;
+            height: 36rpx;
+            border-radius: 36rpx;
+            background-color: #F2F2F4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20rpx;
+            color: #000;
+          }
+        }
+        .ticket-time {
+          margin-top: 8rpx;
+          font-size: 28rpx;
+          color: #B9B9C0;
+        }
+        .ticket-value-wrap {
+          position: relative;
+          z-index: 1;
+          .ticket-value {
+            font-family: "Roboto Condensed";
+            font-size: 48rpx;
+            font-weight: 500;
+            text-align: right;
+          }
+          .ticket-num {
+            color: #7B7B85;
+            font-size: 22rpx;
+            text-align: right;
+            margin-top: 4rpx;
+          }
+        }
+      }
+      .add-wrap {
+        position: relative;
+        z-index: 1;
+        margin-top: 24rpx;
+        .add-item {
+          display: inline-block;
+          border-radius: 88rpx;
+          border: 2rpx solid #7DF3E8;
+          padding: 12rpx 20rpx;
+          font-size: 22rpx;
+          color: #7DF3E8;
+          margin-right: 16rpx;
+        }
+      }
+    }
+  }
+  .btn-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48rpx;
+    .cdk-btn {
+      border-radius: 32rpx;
+      border: 2rpx solid #F2F2F4;
+      padding: 0 32rpx;
+      height: 112rpx;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32rpx;
+      flex-shrink: 0;
+    }
+    .buy-btn {
+      flex: 1;
+      background-color: #FF2D2D;
+      height: 112rpx;
+      border-radius: 33rpx;
+      font-size: 32rpx;
+      color: #FFFFFF;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-left: 16rpx;
+      &.disabled {
+        background-color: #7B7B85;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+/* 购票人信息弹窗 */
+.agreement-modal {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 99;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 31rpx;
+  box-sizing: border-box;
+  .modal-bg { // 防止渐变border透底
+    border-radius: 32rpx;
+    width: 100%;
+    background-color: #16161A;
+  }
+  .agreement-modal-content {
+    width: 100%;
+    border-radius: 31rpx;
+    padding: 2rpx;
+    background-image: linear-gradient(39deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+    position: relative;
+    overflow: hidden;
+    .modal-corner {
+      width: 185rpx;
+      height: 185rpx;
+      background: radial-gradient( 50% 50% at 50% 50%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+      filter: blur(80rpx);
+      position: absolute;
+      top: -65rpx;
+      left: -18rpx;
+    }
+    .close-wrap {
+      position: absolute;
+      top: 24rpx;
+      right: 24rpx;
+      width: 48rpx;
+      height: 48rpx;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      .close-icon {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    .agreement-modal-inner {
+      background-color: #16161A;
+      border-radius: 29rpx;
+      padding: 60.07rpx 30.53rpx 45.8rpx;
+      // border: 2rpx solid #26262C;
+      position: relative;
+      &::before {
+        content: '';
+        position: absolute;
+        top: -18rpx;
+        left: -18rpx;
+        width: 400rpx;
+        height: 152rpx;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 26%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0) 72%);
+        filter: blur(12rpx);
+        pointer-events: none;
+        z-index: 2;
+      }
+      .agreement-modal-title {
+        font-weight: 600;
+        font-size: 38rpx;
+        color: #F2F2F4;
+        text-align: center;
+      }
+      .form-wrap {
+        margin-top: 24rpx;
+        .form-item {
+          display: flex;
+          align-items: center;
+          margin-bottom: 24rpx;
+          border-radius: 32rpx;
+          border: 2rpx solid #26262C;
+          padding: 24rpx 32rpx;
+          .form-label {
+            font-size: 28rpx;
+            color: #B9B9C0;
+            flex-shrink: 0;
+          }
+          .form-input {
+            flex: 1;
+            border-radius: 12rpx;
+            font-size: 28rpx;
+            color: #F2F2F4;
+            text-align: right;
+          }
+        }
+      }
+      .agreement {
+        display: flex;
+        align-items: center;
+        padding-top: 8rpx;
+        .protocal-select {
+          width: 26rpx;
+          height: 26rpx;
+        }
+        .agreement-text {
+          margin-left: 16rpx;
+          font-size: 22rpx;
+          color: #7B7B85;
+          .agreement-modal-link {
+            color: #F2F2F4;
+          }
+        }
+      }
+      .agreement-modal-buttons {
+        margin-top: 61.07rpx;
+        .agree-btn {
+          width: 100%;
+        }
+        wx-button[disabled] {
+          color: #fff;
+          background-color: #FF2D2D;
+          opacity: .4;
+        }
+      }
+    }
+  }
+}
+
+// CDK兑换弹窗样式
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+}
+
+.cdk-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600rpx;
+  background: #1E1E24;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  z-index: 1000;
+  .modal-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 40rpx;
+  }
+  .modal-content {
+    .cdk-input {
+      width: 100%;
+      height: 88rpx;
+      background: #2A2A32;
+      border-radius: 16rpx;
+      padding: 0 24rpx;
+      font-size: 28rpx;
+      color: #fff;
+      box-sizing: border-box;
+    }
+  }
+  .modal-btn-wrap {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40rpx;
+    gap: 24rpx;
+    .modal-cancel-btn {
+      flex: 1;
+      height: 80rpx;
+      background: #2A2A32;
+      border-radius: 16rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28rpx;
+      color: #999;
+    }
+    .modal-confirm-btn {
+      flex: 1;
+      height: 80rpx;
+      background: #FF2D2D;
+      border-radius: 16rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28rpx;
+      color: #fff;
+    }
+  }
+}

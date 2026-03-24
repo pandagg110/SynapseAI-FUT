@@ -1,0 +1,71 @@
+# 微信云托管服务配置
+
+# 服务基本信息
+service:
+  # 服务名称，在云托管中唯一
+  name: fut
+  # 服务版本
+  version: 1.0.0
+  # 服务描述
+  description: FUT大会后台服务
+
+# 构建配置
+build:
+  # 构建目录
+  context: .
+  # Dockerfile路径
+  dockerfile: Dockerfile
+
+# 运行配置
+run:
+  # 端口号
+  port: 3000
+  # 环境变量
+  env:
+    - key: DB_HOST
+      value: 10.24.100.43
+    - key: DB_PORT
+      value: "3306"
+    - key: DB_USER
+      value: ${DB_USER}
+    - key: DB_PASSWORD
+      value: ${DB_PASSWORD}
+    - key: DB_NAME
+      value: ${DB_NAME}
+    - key: JWT_SECRET
+      value: ${JWT_SECRET}
+    - key: APP_ID
+      value: ${APP_ID}
+    - key: APP_SECRET
+      value: ${APP_SECRET}
+
+# 资源配置
+resources:
+  # CPU配置
+  cpu: 1
+  # 内存配置（MB）
+  memory: 512
+
+# 自动扩缩容配置
+autoscaling:
+  # 最小实例数
+  min_instances: 1
+  # 最大实例数
+  max_instances: 3
+  # CPU使用率阈值（%）
+  cpu_utilization_target: 70
+
+# 健康检查配置
+health_check:
+  # 健康检查路径
+  path: /health
+  # 健康检查端口
+  port: 3000
+  # 健康检查间隔（秒）
+  interval: 30
+  # 健康检查超时（秒）
+  timeout: 5
+  # 健康检查失败阈值
+  failure_threshold: 3
+  # 健康检查成功阈值
+  success_threshold: 1

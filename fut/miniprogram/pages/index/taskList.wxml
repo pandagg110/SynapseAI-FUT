@@ -1,0 +1,100 @@
+<!--pages/index/taskList.wxml-->
+<view class="task-list-container">
+  <!-- 从朋友圈分享进入时只展示分享图片 -->
+  <view wx:if="{{isFromTimeline}}" class="timeline-share-container">
+    <view class="back-button" bindtap="onBackPress">
+      <text class="back-text">返回</text>
+    </view>
+    <image class="share-image" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E5%88%86%E4%BA%AB%E5%9B%BE%E7%89%87.jpg?sign=2e1fafcd5d142c7e7293807101bf2070&t=1773806731"></image>
+  </view>
+  
+  <!-- 正常进入时展示完整页面 -->
+  <view wx:else>
+    <image class="task-list-bg" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E4%BB%BB%E5%8A%A1%E6%8C%91%E6%88%98%E8%83%8C%E6%99%AF1.png?sign=dd9c29fe87da96ac2dd2eae086bbd541&t=1773233254"></image>
+    <view class="task-list-header"></view>
+    <!-- <image class="task-list-header" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E4%BB%BB%E5%8A%A1%E6%8C%91%E6%88%98%E5%A4%B4%E9%83%A8.png?sign=085c7e11d10c1a82b3d129ea940d4bd2&t=1772095841"></image> -->
+    <nav-bar class="nav-bar" title="任务挑战"></nav-bar>
+    <view class="fut-wrap">
+      <view class="fut-text">我的FUT币</view>
+      <view class="fut-num">{{futCoin}}</view>
+    </view>
+    <!-- 任务列表 -->
+    <view class="task-list-wrap">
+      <view class="task-corner"></view>
+      <view class="task-list-inner">
+        <view class="task-title">每日任务</view>
+        <view class="task-list">
+          <view wx:for="{{taskList}}" wx:key="id" class="task-item">
+            <view class="task-content">
+              <view class="task-info-wrap">
+                <view class="task-value-wrap">
+                  <image class="task-value-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%87%91%E5%B8%81.png?sign=23ab83d2de656b7ee4abe75a8c106482&t=1772114028"></image>
+                  <view class="task-value">+{{item.reward_amount}}</view>
+                </view>
+                <view class="task-info">
+                  <view class="task-name">{{item.name}}</view>
+                  <view class="task-desc">{{item.description}}</view>
+                </view>
+              </view>
+              <!-- 签到 -->
+              <block wx:if="{{item.task_type === 'sign_in'}}">
+                <view 
+                  wx:if="{{!item.completed}}" class="task-btn" 
+                  bindtap="goSignIn" 
+                  data-task-id="{{item.id}}"
+                >去签到</view>
+                <view wx:else class="task-btn disabled">已签到</view>
+              </block>
+              <!-- 集章任务 -->
+              <block wx:if="{{item.task_type === 'checkpoint'}}">
+                <view wx:if="{{item.completed}}" class="task-btn disabled">已完成</view>
+                <view 
+                  wx:else
+                  class="task-btn"
+                  bindtap="goCheckpoint"
+                >去完成</view>
+              </block>
+              <!-- AI问答任务 -->
+              <block wx:if="{{item.task_type === 'quiz'}}">
+                <view wx:if="{{item.completed}}" class="task-btn disabled">已完成</view>
+                <view 
+                  wx:else
+                  class="task-btn"
+                  bindtap="onQuestion" 
+                >去完成</view>
+              </block>
+              <!-- 分享任务 -->
+              <button 
+                wx:if="{{item.task_type === 'social_share'}}" 
+                class="task-btn" 
+                bindtap="onShareTap"
+                data-task-id="{{item.id}}"
+              >去分享</button>
+              <!-- <view wx:if="{{item.task_type === 'social_share' && item.completed}}" class="task-btn disabled">已分享</view> -->
+            </view>
+            <!-- 集章任务进度 -->
+            <view wx:if="{{item.task_type === 'checkpoint'}}" class="task-step-wrap">
+              <view class="progress-bg">
+                <view class="progress-fe" style="width: {{(item.stamp_count > 5 ? 5 : item.stamp_count || 0) * 20}}%"></view>
+              </view>
+              <view
+                wx:for="{{5}}"
+                wx:key="index"
+                wx:for-item="checkIndex"
+                class="check-item"
+              >
+                <!-- 动态显示集章图标 -->
+                <image 
+                  class="check-icon" 
+                  src="{{(item.stamp_count || 0) > checkIndex ? 'https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/Group%2019.png?sign=7e740d46c27bde22c4b1b7d04ae7dfc0&t=1773232654' : 'https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/%E9%9B%86%E7%AB%A0icon2.png?sign=569967c47ffd45a029c23527f192d28e&t=1773232375'}}">
+                </image>
+                <view class="check-text">印章{{checkText[checkIndex]}}</view>
+              </view>
+            </view>
+          </view>
+          <view wx:if="{{taskList.length === 0}}" class="empty-tip">暂无任务</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

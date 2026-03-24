@@ -1,0 +1,95 @@
+/* pages/protocal/userProtocal.wxss */
+.user-protocal-container {
+  padding: 158rpx 32rpx 32rpx;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow: hidden;
+  .body-wrap {
+    margin-top: 27rpx;
+    padding-top: 27rpx;
+    margin-bottom: 32rpx;
+    color: #F2F2F4;
+    overflow-y: auto;
+    height: calc(100vh - 260rpx);
+    /* 滚动条样式 */
+    &::-webkit-scrollbar {
+      width: 8rpx;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4rpx;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4rpx;
+    }
+    
+    .title {
+      font-size: 44rpx;
+      font-weight: 500;
+      margin-bottom: -16rpx;
+      text-align: center;
+    }
+    
+    .rule-item {
+      margin-top: 64rpx;
+      
+      .rule-title {
+        font-size: 40rpx;
+        font-weight: 500;
+      }
+      
+      .rule-content {
+        font-size: 32rpx;
+        margin-top: 32rpx;
+        opacity: 0.8;
+      }
+      
+      /* 子规则样式 */
+      .rule-children {
+        margin-left: 16rpx;
+        
+        .rule-child {
+          .rule-children-title {
+            font-size: 36rpx;
+            font-weight: 500;
+            color: #F2F2F4;
+            margin-top: 48rpx;
+          }
+        }
+      }
+      
+      /* 列表样式 */
+      .rule-list {
+        margin-top: 24rpx;
+        
+        .rule-list-item {
+          display: flex;
+          align-items: flex-start;
+          margin-top: 24rpx;
+          
+          .list-dot {
+            width: 12rpx;
+            height: 12rpx;
+            border-radius: 50%;
+            background-color: #F2F2F4;
+            margin-top: 24rpx;
+            margin-right: 16rpx;
+            flex-shrink: 0;
+            opacity: 0.8;
+          }
+          
+          .list-content {
+            flex: 1;
+            font-size: 32rpx;
+            line-height: 52rpx;
+            color: #B9B9C0;
+            opacity: 0.8;
+          }
+        }
+      }
+    }
+  }
+}

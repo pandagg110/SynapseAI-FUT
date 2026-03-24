@@ -1,0 +1,350 @@
+@font-face {
+  font-family: 'HONOR Sans CN-Light';
+  src: url('@/assets/style/fonts/HONORSansCN-Light.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'HONOR Sans CN-Regular';
+  src: url('@/assets/style/fonts/HONORSansCN-Regular.ttf') format('truetype');
+}
+@import "./var";
+@import "./reset";
+// @import "./common/button";
+// @import "./common/menu";
+// @import "./common/steps";
+// @import "./common/input";
+// @import "./common/select";
+// @import "./common/pagination";
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background-color: #d9dbe0;
+}
+::-webkit-scrollbar-track {
+  background-color: #fff;
+}
+::-webkit-scrollbar-corner {
+  background-color: #ffffff;
+}
+
+div, span {
+  font-family: HONOR Sans CN-Regular;
+  // color: #fff;
+}
+
+.main {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+
+  .page-wrap {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden;
+
+    .body-wrap {
+      flex: 1;
+      overflow: hidden;
+    }
+  
+    // 搜索栏
+    .search-wrap {
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #efefef;
+      margin-bottom: 15px;
+  
+      .search-content {
+        display: flex;
+        flex-grow: 1;
+        flex-wrap: wrap;
+  
+        .search-item {
+          display: flex;
+          align-items: center;
+          margin: 8px 16px 8px 0;
+  
+          .search-label {
+            flex-shrink: 0;
+            margin-right: 8px;
+          }
+        }
+      }
+
+      .search-btn-wrap {
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+        margin-top: 8px;
+      }
+    }
+  
+    // 操作栏
+    .operation {
+      display: flex;
+      button {
+        margin-right: 8px;
+      }
+    }
+  
+    // 内容区
+    .content-wrap {
+      display: flex;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+  }
+  
+  .module-wrap {
+    border-radius: 12px;
+    padding: 20px;
+    .project-name {
+      background-image: linear-gradient(
+        90deg,
+        #36a5f4 0%,
+        #3656f4 50%,
+        #733ff4 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+      font-size: 24px;
+    }
+  }
+  
+  // 详情页
+  .detail-title {
+    display: flex;
+    align-items: center;
+    font-family: PingFangSC-Medium;
+    font-size: 16px;
+    color: #24324C;
+    height: 16px;
+    line-height: 24px;
+    padding-left: 12px;
+    margin: 16px 0;
+    font-weight: 500;
+    position: relative;
+    &::before{
+      content:'';
+      width: 4px;
+      height: 16px;
+      position: absolute;
+      left: 0;
+      top: 1px;
+      border-radius: 2px;
+      background-color: #67DBE6;
+    }
+  }
+  
+  .dot-title {
+    display: flex;
+    align-items: center;
+    font-family: PingFangSC-Medium;
+    font-size: 14px;
+    color: #24324C;
+    height: 14px;
+    line-height: 22px;
+    padding-left: 12px;
+    margin: 16px 0;
+    font-weight: 500;
+    position: relative;
+    &::before{
+      content:'';
+      width: 6px;
+      height: 6px;
+      background-image: radial-gradient(circle, #80F2FF, #00C6DC);
+      border-radius: 50%;
+      margin-right: 8px;
+      position: absolute;
+      left: 0;
+      top: 4px;
+    }
+  }
+  
+  .detail-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  
+    .detail-content-item {
+      display: flex;
+      flex-direction: column;
+      line-height: 16px;
+      border: 1px solid #EBECF0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      width: 33%;
+      box-sizing: border-box;
+  
+      &.two-col {
+        width: 66.5%;
+      }
+  
+      &.one-col {
+        width: 100%;
+      }
+  
+      &.blank {
+        border: none;
+      }
+  
+      .label {
+        color: #69758c;
+        font-size: 12px;
+        line-height: 16px;
+      }
+  
+      .value {
+        font-size: 14px;
+        line-height: 20px;
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+
+        .dot {
+          margin-right: 4px;
+          animation: breathe  0.5s ease-in-out;
+        }
+        .detail-image {
+          width: 80px;
+          height: 80px;
+          &:hover {
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+  
+  // 分页条
+  .pagination {
+    padding: 16px 0;
+
+    .arco-pagination {
+      justify-content: flex-end;
+    }
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  &.dot-online {
+    background-color: #67C23A;
+  }
+  
+  &.dot-offline {
+    background-color: #F56C6C;
+  }
+}
+
+// 单个图片
+.pic {
+	width: 64px;
+	height: 64px;
+}
+
+// 数组图片
+.pic-item {
+	width: 64px;
+	height: 64px;
+  margin: 4px;
+}
+
+// 上传组件
+.pic-uploader {
+  :deep(.el-upload) {
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--el-transition-duration-fast);
+
+      &:hover {
+          border-color: var(--el-color-primary);
+      }
+  }
+}
+
+.pics-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+// 图片预览
+.pic-preview {
+  width: 100px;
+  height: 100px;
+  display: block;
+  object-fit: cover;
+  border: 1px dashed #d9d9d9;
+  margin-bottom: 8px;
+}
+
+// 图片上传图标
+.pic-uploader-icon {
+  font-size: 28px;
+  color: #8c939d;
+  width: 100px;
+  height: 100px;
+  text-align: center;
+  line-height: 100px;
+  border: 1px dashed #d9d9d9;
+  margin-bottom: 8px;
+}
+
+.waiting-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  .loading {
+    width: 100px;
+    height: 100px;
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid @main-active-color;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  .loading-text {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+}
+
+// 呼吸态
+@keyframes breathe {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// loading动画
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

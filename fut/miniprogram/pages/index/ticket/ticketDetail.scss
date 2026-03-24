@@ -1,0 +1,291 @@
+/* pages/index/ticket/ticketDetail.wxss */
+.order-detail-container {
+  padding: 148rpx 32rpx 196rpx;
+  .loading {
+    margin-top: 78rpx;
+    margin-bottom: 48rpx;
+    font-size: 32rpx;
+    color: #7B7B85;
+    text-align: center;
+  }
+  .order-status {
+    margin-top: 78rpx;
+    margin-bottom: 48rpx;
+    font-size: 48rpx;
+    font-weight: 500;
+    line-height: 48rpx;
+  }
+  .order-tips {
+    color: #B9B9C0;
+    font-size: 32rpx;
+    margin: -36rpx 0 48rpx;
+  }
+  .order-item-wrap {
+    overflow-y: auto;
+    height: calc(100vh - 374rpx);  
+    &.has-button {
+      height: calc(100vh - 518rpx);   
+    }
+  }
+  .order-item {
+    padding: 48rpx 32rpx;
+    margin-bottom: 24rpx;
+    background-color: #1C1C21;
+    border-radius: 32rpx;
+    position: relative;
+    &.first {
+      margin-bottom: 0;
+    }
+    .order-name {
+      font-size: 32rpx;
+      font-weight: 500;
+      color: #F2F2F4;
+    }
+    .split {
+      background-color: #222228;
+      height: 2rpx;
+      margin: 32rpx 0;
+    }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      .ticket-value {
+        color: #F2F2F4;
+        font-family: "Roboto Condensed";
+        font-size: 40rpx;
+        font-weight: 600;
+      }
+      &.time-row {
+        margin: 35rpx 0 16rpx;
+      }
+      .time-value {
+        color: #F2F2F4;
+      }
+      .item-label {
+        color: #7B7B85;
+        font-size: 24rpx;
+      }
+      &.num-row {
+        margin-top: 30rpx;
+      }
+      &.pay-row {
+        margin-top: 30rpx;
+      }
+      .pay-label {
+        font-size: 32rpx;
+        font-weight: 500;
+      }
+      .pay-value {
+        color: #FF2D2D;
+        font-family: "Roboto Condensed";
+        font-size: 40rpx;
+        font-weight: 600;
+      }
+      .order-no-wrap {
+        display: flex;
+        align-items: center;
+        .order-no {
+          color: #F2F2F4;
+        }
+        .copy-btn {
+          margin-left: 16rpx;
+          width: 80rpx;
+          height: 40rpx;
+          border-radius: 20rpx;
+          background-color: rgba(255, 45, 45, 0.20);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 24rpx;
+          color: #FF2D2D;
+        }
+      }
+    }
+    .split-dot-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: absolute;
+      left: 0;
+      top: -6rpx;
+      width: 100%;
+      padding: 0 46rpx;
+      box-sizing: border-box;
+      .split-dot {
+        width: 12rpx;
+        height: 12rpx;
+        background-color: #0B0B0D;
+        border-radius: 50%;
+      }
+    }
+  }
+  .btn-wrap {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 32rpx 32rpx 64rpx;
+    background-color: #111114;
+    margin-top: 48rpx;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    box-sizing: border-box;
+    .btn-buy,
+    .btn-my-ticket {
+      padding: 0 48rpx;
+      height: 68rpx;
+      border-radius: 96rpx;
+      background-color: #FF2D2D;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #F2F2F4;
+      font-weight: 500;
+      box-sizing: border-box;
+    }
+    .btn-refund {
+      border-radius: 96rpx;
+      border: 2px solid #26262C;
+      height: 68rpx;
+      box-sizing: border-box;
+      padding: 0 48rpx;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #B9B9C0;
+      font-weight: 500;
+      margin-right: 20rpx;
+    }
+  }
+
+  /* 购票人信息弹窗 */
+  .agreement-modal {
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 99999;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 32rpx;
+    box-sizing: border-box;
+    .agreement-modal-content {
+      border: 2px solid #26262C;
+      background-color: #16161A;
+      width: 100%;
+      border-radius: 32rpx;
+      position: relative;
+      overflow: hidden;
+      .modal-corner {
+        width: 185rpx;
+        height: 185rpx;
+        background: radial-gradient( 50% 50% at 50% 50%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+        filter: blur(80rpx);
+        position: absolute;
+        top: -65rpx;
+        left: -18rpx;
+      }
+      .close-wrap {
+        position: absolute;
+        top: 24rpx;
+        right: 24rpx;
+        width: 48rpx;
+        height: 48rpx;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .close-icon {
+          width: 100%;
+          height: 100%;
+        }
+      }
+      .agreement-modal-title {
+        font-weight: 600;
+        font-size: 40rpx;
+        color: #F2F2F4;
+        text-align: center;
+        margin-top: 64rpx;
+      }
+      .order-wrap {
+        margin: 64rpx 32rpx;
+        background-color: #1C1C21;
+        border-radius: 32rpx;
+        padding: 32rpx;
+        .order-no-wrap {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding-bottom: 32rpx;
+          border-bottom: 2rpx solid #222228;
+          .order-no {
+            color: #7B7B85;
+            flex-shrink: 0;
+            font-size: 28rpx;
+            line-height: 28rpx;
+          }
+          .order-status {
+            color: #F2F2F4;
+            flex-shrink: 0;
+            font-size: 28rpx;
+            line-height: 28rpx;
+            margin: 0;
+          }
+        }
+        .ticket-name {
+          margin-top: 32rpx;
+          font-size: 32rpx;
+          color: #F2F2F4;
+          font-weight: 500;
+        }
+        .ticket-time {
+          margin-top: 48rpx;
+          font-size: 24rpx;
+          color: #7B7B85;
+        }
+      }
+      .refund-info {
+        background-color: #202028;
+        padding: 32rpx;
+        .refund-path {
+          .refund-path-name {
+            color: #F2F2F4;
+            font-size: 32rpx;
+            font-weight: 500;
+          }
+          .refund-price {
+            font-family: "Roboto Condensed";
+            color: #FF2D2D;
+            font-size: 36rpx;
+            font-weight: 500;
+          }
+        }
+        .refund-note {
+          margin-top: 16rpx;
+          font-size: 24rpx;
+          color: #B9B9C0;
+        }
+        .btn-refund {
+          margin-top: 32rpx;
+        }
+      }
+      .agreement-wrap {
+        display: flex;
+        align-items: center;
+        padding-top: 24rpx;
+        .agreement-text {
+          font-size: 22rpx;
+          color: #7B7B85;
+          .agreement-modal-link {
+            color: #FF2D2D;
+            font-size: 22rpx;
+          }
+        }
+      }
+    }
+  }
+}

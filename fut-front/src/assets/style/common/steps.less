@@ -1,0 +1,69 @@
+.el-step {
+  &__head {
+    &.is-process {
+      color: #3656f4;
+    }
+    &.is-wait {
+      color: rgba(255, 255, 255, 0.4);
+      .el-step__icon {
+        background-color: rgba(128, 128, 128, 0.2);
+        &.is-text {
+          border-width: 1px;
+        }
+        &-inner {
+          color: rgba(255, 255, 255, 0.4);
+        }
+      }
+    }
+    &.is-success {
+      .el-step__icon {
+        background-color: #67c23a;
+      }
+    }
+  }
+  &__icon {
+    background-color: #3656f4;
+    width: 36px;
+    height: 36px;
+    &-inner {
+      color: #ffffff;
+      font-size: 16px;
+      font-family: HONOR Sans CN-Regular;
+    }
+  }
+  &__line {
+    background-color: rgba(128, 128, 128, 0.2);
+  }
+  &__title {
+    font-family: HONOR Sans CN-Light;
+    font-size: 14px;
+    &.is-process {
+      color: #3656f4;
+    }
+    &.is-wait {
+      color: rgba(255, 255, 255, 0.4);
+    }
+  }
+  &.is-horizontal {
+    .el-step {
+      &__line {
+        top: 17px;
+        left: 48px;
+        right: 12px;
+        height: 1px;
+      }
+      &__head {
+        &.is-process {
+          .el-step__line {
+            background-image: linear-gradient(90deg, #3656f4, #16172d);
+          }
+        }
+        &.is-wait {
+          .el-step__line {
+            background-color: rgba(128, 128, 128, 0.2);
+          }
+        }
+      }
+    }
+  }
+}

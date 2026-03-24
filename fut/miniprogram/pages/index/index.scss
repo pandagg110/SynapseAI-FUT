@@ -1,0 +1,523 @@
+/**index.wxss**/
+page {
+  display: block;
+  min-height: 100vh;
+  height: 100vh;
+  overflow-y: hidden;
+}
+
+.page-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: scroll;
+  .index-header {
+    position: relative;
+    padding: 108rpx 31rpx 0;
+    background-color: #000;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/login_bg.webp?sign=cbb78c06e32e24a42ee4f39b83a615a8&t=1770559619');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    > view {
+      position: relative;
+      z-index: 1;
+    }
+    .scan-wrap {
+      display: flex;
+      align-items: center;
+      .scan-icon {
+        width: 48rpx;
+        height: 48rpx;
+      }
+      .scan-text {
+        font-weight: 400;
+        font-size: 32rpx;
+        color: #FFFFFF;
+        margin-left: 16rpx;
+      }
+    }
+    .login-title-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 64rpx;
+      .login-title {
+        width: 264rpx;
+        height: 100rpx;
+        object-fit: cover;
+        // -webkit-filter: drop-shadow(0 0 19.101px rgba(255, 255, 255, 0.49));
+        // filter: drop-shadow(0 0 19.101px rgba(255, 255, 255, 0.49));
+      }
+    }
+    .ticket-wrap {
+      position: relative;
+      margin-top: 64rpx;
+      overflow: hidden;
+      // border-radius: 64rpx 64rpx 0 0;
+      // background-color: rgba(22, 22, 26, 0.10);
+      // -webkit-mask-image: url('https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/ticket-shell-mask.svg?sign=6554873a2e7451df54a8e9a4c5083db8&t=1773634539');
+      // mask-image: url('https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/ticket-shell-mask.svg?sign=6554873a2e7451df54a8e9a4c5083db8&t=1773634539');
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-backdrop-filter: blur(40rpx); // 高斯模糊制作毛玻璃效果导致背景图缺角处仍然有底色，暂时清除模糊
+      backdrop-filter: blur(40rpx);
+      border-radius: 32rpx 32rpx 0 0;
+      .ticket-shell-bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        display: block;
+      }
+      .ticket-inner {
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        background-color: transparent;
+        padding: 32rpx 34rpx 24rpx;
+        border-radius: 32rpx 32rpx 0 0;
+        .ticket-info-wrap {
+          display: flex;
+          align-items: flex-start;
+          .ticket-id-status-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 20rpx;
+            width: 20rpx;
+            border-radius: 50%;
+            background-color: rgba(255, 0, 0, 0.14);
+            box-shadow: 0 0 12rpx rgba(255, 0, 0, 0.28);
+            flex-shrink: 0;
+            .ticket-id-status {
+              width: 12rpx;
+              height: 12rpx;
+              border-radius: 50%;
+              background-color: #FF2D2D;
+            }
+          }
+          .ticket-info {
+            flex: 1;
+            margin-left: 16rpx;
+            position: relative;
+            &::after {
+              content: '';
+              position: absolute;
+              left: -36rpx;
+              right: 0;
+              bottom: 0;
+            }
+            .seat-number {
+              position: absolute;
+              top: 0;
+              right: 0;
+              border: 2rpx solid #B9B9C0;
+              padding: 0 12rpx;
+              height: 50rpx;
+              border-radius: 58rpx;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              color: #B9B9C0;
+              font-size: 24rpx;
+            }
+            .ticket-id {
+              font-family: Consolas, monospace;
+              opacity: 0.6;
+              font-weight: 700;
+              font-size: 22rpx;
+              line-height: 1;
+              letter-spacing: 2rpx;
+              color: rgba(255, 255, 255, 0.82);
+            }
+            .ticket-status-text {
+              margin-top: 8rpx;
+              font-weight: 500;
+              font-size: 44rpx;
+              line-height: auto;
+              color: #FFFFFF;
+            }
+            .ticket-use-time {
+              margin-top: 32rpx;
+              font-weight: 500;
+              letter-spacing: 4rpx;
+              opacity: 0.6;
+              font-size: 20rpx;
+              line-height: 1.2;
+              color: rgba(255, 255, 255, 0.72);
+            }
+            .ticket-buy-tips {
+              margin-top: 10rpx;
+              font-weight: 500;
+              font-size: 30rpx;
+              line-height: 1.2;
+              color: #FFFFFF;
+            }
+          }
+        }
+        .split {
+          height: 16rpx;
+          border-bottom: 2rpx dashed rgba(177, 177, 177, 0.60);
+          margin: 8rpx 22rpx;
+        }
+        .buy-btn-wrap {
+          display: flex;
+          align-items: center;
+          margin: 20rpx 0 0;
+          .cdk-btn {
+            background: rgba(255, 255, 255, 0.20);
+            border-radius: 36rpx;
+            border: 1rpx solid rgba(255, 255, 255, 0.10);
+            padding: 0 34rpx;
+            min-width: 184rpx;
+            height: 72rpx;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 400;
+            font-size: 24rpx;
+            color: #FFFFFF;
+          }
+          .ticket-buy-btn {
+            flex: 1;
+            background-color: #FF2D2D;
+            height: 72rpx;
+            border-radius: 36rpx;
+            font-weight: 500;
+            font-size: 30rpx;
+            color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 18rpx;
+          }
+        }
+        .ticket-detail {
+          position: relative;
+          margin: 24rpx 26rpx 0;
+          height: 60rpx;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          .ticket-detail-bg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+          }
+          .ticket-content {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            animation: breathe 2s ease-in-out infinite;
+            transform: translateZ(0);
+            background-clip: text;
+            filter: drop-shadow(0 0 6rpx rgba(255, 0, 0, .6));
+            @keyframes breathe {
+              0% {
+                transform: scale(1);
+                opacity: .3;
+              }
+              50% {
+                transform: scale(1.1);
+                opacity: 1;
+              }
+              100% {
+                transform: scale(1);
+                opacity: .3;
+              }
+            }
+            .ticket-detail-icon {
+              width: 36rpx;
+              height: 36rpx;
+            }
+            .ticket-detail-text {
+              margin-left: 8rpx;
+              color: #CFCFCF;
+              font-size: 24rpx;
+              font-weight: 600;
+            }
+          }
+        }
+      }
+    }
+  }
+  .main-wrap {
+    background-color: #0B0B0D;
+    flex: 1 0 auto;
+    padding-bottom: 152rpx;
+    box-sizing: border-box;
+    /* 金刚位 */
+    .func-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 48rpx 32rpx 0;
+      .func-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        gap: 16rpx;
+        min-width: 0;
+        .func-icon-wrap {
+          width: 96rpx;
+          height: 96rpx;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-shrink: 0;
+          overflow: visible;
+        }
+        .func-icon {
+          width: 96rpx;
+          height: 96rpx;
+          display: block;
+          filter: drop-shadow(0 7rpx 18rpx rgba(0, 0, 0, 0.60)) drop-shadow(0 10rpx 8rpx rgba(255, 0, 0, 0.4));
+        }
+        .func-name {
+          font-size: 24rpx;
+          line-height: 1;
+          color: #FFFFFF;
+          text-align: center;
+          white-space: nowrap;
+        }
+      }
+      .jingang-title {
+        font-weight: 600;
+        font-size: 38rpx;
+        color: #F2F2F4;
+      }
+    }
+    /* 热门展台 */
+    .hot-booth-wrap {
+      display: flex;
+      flex-direction: column;
+      padding: 48rpx 32rpx;
+      .hot-booth-title-wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .hot-booth-title {
+          font-weight: 600;
+          font-size: 40rpx;
+          color: #fff;
+        }
+        .booth-more-icon {
+          width: 48rpx;
+          height: 48rpx;
+        }
+      }
+      .booth-list-wrap {
+        .booth-item {
+          display: flex;
+          margin-top: 32rpx;
+          border-radius: 32rpx;
+          border: 2rpx solid #26262C;
+          background-color: #16161A;
+          padding: 24rpx;
+          position: relative;
+          .booth-item-border {
+            position: absolute;
+            top: 0;
+            right: 70rpx;
+            width: 310rpx;
+            height: 2rpx;
+            background-image: linear-gradient(90deg, rgba(255, 106, 45, 0.00) 0%, #FF2D2D 50%, rgba(255, 106, 45, 0.00) 100%);
+            z-index: 1;
+          }
+          .booth-item-bg {
+            position: absolute;
+            top: 0;
+            right: 40rpx;
+            width: 356rpx;
+            height: 128rpx;
+            z-index: 1;
+          }
+          .booth-icon-wrap {
+            display: flex;
+            width: 162rpx;
+            height: 162rpx;
+            padding: 2rpx;
+            box-sizing: border-box;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+            border-radius: 24rpx;
+            background-image: linear-gradient(180deg, #9D9D9D 0%, rgba(135, 128, 139, 0.5) 50%, #71627A 100%);
+            .booth-icon {
+              width: 100%;
+              height: 100%;
+              border-radius: 22rpx;
+              background-color: #16161A;
+              box-shadow: -10px -10px 7px 0 rgba(255, 255, 255, 0.03) inset, 4px 4px 7px 0 rgba(0, 0, 0, 0.29) inset;
+            }
+          }
+          .booth-info-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-left: 32rpx;
+            overflow: hidden;
+            .booth-info {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              .booth-name {
+                color: #F2F2F4;
+                font-size: 30rpx;
+                font-weight: 500;
+              }
+              .booth-code {
+                border-radius: 8rpx;
+                border: 2rpx solid #66A3FF;
+                color: #66A3FF;
+                font-size: 24rpx;
+                padding: 4rpx 12rpx;
+              }
+            }
+            .booth-intro {
+              color: #B9B9C0;
+              font-size: 26rpx;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+            .booth-details {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              .booth-tag-wrap {
+                display: flex;
+                align-items: center;
+                .booth-tag {
+                  display: flex;
+                  padding: 4rpx 16rpx;
+                  justify-content: center;
+                  align-items: center;
+                  height: 46rpx;
+                  border-radius: 46rpx;
+                  background-color: #202028;
+                  color: #7B7B85;
+                  font-size: 22rpx;
+                  margin-right: 16rpx;
+                  &.first {
+                    color: #FF2D2D;
+                    background-color: rgba(255, 0, 0, 0.15);
+                    
+                  }
+                }
+              }
+              .check-point-wrap {
+                display: flex;
+                align-items: center;
+                margin-left: 32rpx;
+                .check-point-icon {
+                  width: 24rpx;
+                  height: 24rpx;
+                }
+                .check-point-text {
+                  margin-left: 8rpx;
+                  font-size: 22rpx;
+                  color: #FFB020;                  
+                  white-space: nowrap;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// CDK兑换弹窗样式
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+}
+
+.cdk-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600rpx;
+  background: #1E1E24;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  z-index: 1000;
+  .modal-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 40rpx;
+  }
+  .modal-content {
+    .cdk-input {
+      width: 100%;
+      height: 88rpx;
+      background: #2A2A32;
+      border-radius: 16rpx;
+      padding: 0 24rpx;
+      font-size: 28rpx;
+      color: #fff;
+      box-sizing: border-box;
+    }
+  }
+  .modal-btn-wrap {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40rpx;
+    gap: 24rpx;
+    .modal-cancel-btn {
+      flex: 1;
+      height: 80rpx;
+      background: #2A2A32;
+      border-radius: 16rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28rpx;
+      color: #999;
+    }
+    .modal-confirm-btn {
+      flex: 1;
+      height: 80rpx;
+      background: #FF2D2D;
+      border-radius: 16rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28rpx;
+      color: #fff;
+    }
+  }
+}

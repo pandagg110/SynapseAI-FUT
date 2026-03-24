@@ -1,0 +1,7 @@
+<!--components/navBar.wxml-->
+<view class="header-wrap">
+  <view class="back-icon-wrap" bindtap="goBack">
+    <image class="back-icon" src="https://7072-prod-8g0exerpa1a51bdf-1401781226.tcb.qcloud.la/back.svg?sign=8829d5d447c1368adeb127e4a8d1f601&t=1771476986"></image>
+  </view>
+  <view class="title">{{title}}</view>
+</view>

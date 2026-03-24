@@ -1,0 +1,45 @@
+/* 自定义tabBar样式 */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 98rpx;
+  background-color: #111114;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-top: 2rpx solid #26262C;
+  z-index: 999;
+  padding-bottom: 68rpx;
+
+  .tab-bar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+    position: relative;
+    .tab-bar-bg {
+      width: 142rpx;
+      height: 76rpx;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+    }
+    .tab-bar-text {
+      font-family: PingFangSC;
+      color: #827F8A;
+      font-size: 32rpx;
+      font-weight: 400;
+    }
+    &.active {
+      .tab-bar-text {
+        color: #fff;
+      }
+    }
+  }
+}
